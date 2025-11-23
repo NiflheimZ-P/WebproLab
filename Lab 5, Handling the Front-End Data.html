@@ -1,0 +1,258 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab5/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 5, Handling the Front-End Data_files/bootstrap.min.css">
+    <script src="./Lab 5, Handling the Front-End Data_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 5, Handling the Front-End Data_files/pagestyles.css">
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+
+    <title>Lab 5, Handling the Front-End Data</title>
+    
+</head>
+
+<body>
+     <!-- Main jumbotron for a primary marketing message or call to action -->
+     <div class="jumbotron">
+          <div class="container">
+            <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+            <h2>เรื่อง : Handling the Front-End Data</h2>
+          </div>
+        </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+            
+            <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. ตัวอย่างการเข้าถึงข้อมูล JSON ด้วย JavaScript</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                    <li>สร้างไฟล์ HTML และ สร้าง JavaScript Object ดังนี้</li>        
+                    <p class="code"> <code><span style="color: #000000">
+&lt;p&nbsp;id="out"&gt;&lt;/p&gt;
+<br></span>
+</code> </p>
+                    <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+
+let&nbsp;myObj&nbsp;<span style="color: #007700">=&nbsp;{
+	&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">"firstname"</span><span style="color: #007700">:</span><span style="color: #DD0000">"John"</span><span style="color: #007700">,
+	&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">"lastname"</span><span style="color: #007700">:</span><span style="color: #DD0000">"Doe"</span><span style="color: #007700">,
+	&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">"age"</span><span style="color: #007700">:</span>30<span style="color: #007700">,
+	&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">"cars"</span><span style="color: #007700">:[&nbsp;</span><span style="color: #DD0000">"Ford"</span><span style="color: #007700">,&nbsp;</span><span style="color: #DD0000">"BMW"</span><span style="color: #007700">,&nbsp;</span><span style="color: #DD0000">"Fiat"&nbsp;</span><span style="color: #007700">]
+	};
+
+</span>&lt;/script&gt;</span>
+</code>
+</pre>                    <li>การเข้าถึงข้อมูลใน Object</li>                    
+                    <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+
+document<span style="color: #007700">.</span>getElementById<span style="color: #007700">(</span><span style="color: #DD0000">"out"</span><span style="color: #007700">).</span>innerHTML&nbsp;<span style="color: #007700">=&nbsp;</span>myObj<span style="color: #007700">.</span>firstname<span style="color: #007700">;
+
+</span>&lt;/script&gt;</span>
+</code>
+</pre> 
+                    <li>การเข้าถึงข้อมูลใน Array</li>                    
+                    <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+
+&nbsp;document<span style="color: #007700">.</span>getElementById<span style="color: #007700">(</span><span style="color: #DD0000">"out"</span><span style="color: #007700">).</span>innerHTML&nbsp;<span style="color: #007700">=&nbsp;</span>myObj<span style="color: #007700">.</span>cars<span style="color: #007700">[</span>i<span style="color: #007700">];
+
+</span>&lt;/script&gt;</span>
+</code>
+</pre> 
+                       
+                </ol>
+                </div>
+
+                <!---- section  2 --->
+                 <div class="panel-heading">
+                    <h4 class="panel-title">2. ตัวอย่างการเข้าถึงข้อมูลในไฟล์</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>ให้สร้างไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/json/superheroes.json">superheroes.json</a> มีโครงสร้างข้อมูลในไฟล์ดังนี้</li>
+                        <p class="code"> <code><span style="color: #0000BB">
+{<br>&nbsp;&nbsp;"squadName"&nbsp;:&nbsp;"Super&nbsp;Hero&nbsp;Squad",<br>&nbsp;&nbsp;"homeTown"&nbsp;:&nbsp;"Metro&nbsp;City",<br>&nbsp;&nbsp;"formed"&nbsp;:&nbsp;2016,<br>&nbsp;&nbsp;"secretBase"&nbsp;:&nbsp;"Super&nbsp;tower",<br>&nbsp;&nbsp;"active"&nbsp;:&nbsp;true,<br>&nbsp;&nbsp;"members"&nbsp;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name"&nbsp;:&nbsp;"Molecule&nbsp;Man",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"age"&nbsp;:&nbsp;29,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"secretIdentity"&nbsp;:&nbsp;"Dan&nbsp;Jukes",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"powers"&nbsp;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Radiation&nbsp;resistance",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Turning&nbsp;tiny",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Radiation&nbsp;blast"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>&nbsp;&nbsp;&nbsp;&nbsp;},<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name"&nbsp;:&nbsp;"Madame&nbsp;Uppercut",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"age"&nbsp;:&nbsp;39,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"secretIdentity"&nbsp;:&nbsp;"Jane&nbsp;Wilson",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"powers"&nbsp;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Million&nbsp;tonne&nbsp;punch",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Damage&nbsp;resistance",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Superhuman&nbsp;reflexes"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>&nbsp;&nbsp;&nbsp;&nbsp;},<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name"&nbsp;:&nbsp;"Eternal&nbsp;Flame",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"age"&nbsp;:&nbsp;40,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"secretIdentity"&nbsp;:&nbsp;"Unknown",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"powers"&nbsp;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Immortality",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Heat&nbsp;Immunity",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Inferno",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Teleportation",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Interdimensional&nbsp;travel"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;]<br>}</span>
+</code> </p>
+                        <li>JavaScript สำหรับอ่านข้อมูลจากไฟล์ข้อมูลแบบ JSON</li>
+                        
+                        <p class="code"> <code><span style="color: #0000BB">
+&lt;div&nbsp;id="div1"&gt;&lt;/div&gt;
+<br></span>
+</code> </p>                  
+                        <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+<span style="color: #FF8000">//&nbsp;*****&nbsp;วิธีที่&nbsp;1&nbsp;*****
+&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;requestURL&nbsp;<span style="color: #007700">=&nbsp;</span><span style="color: #DD0000">'superheroes.json'</span><span style="color: #007700">;
+&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;request&nbsp;<span style="color: #007700">=&nbsp;new&nbsp;</span>XMLHttpRequest<span style="color: #007700">();
+&nbsp;&nbsp;&nbsp;&nbsp;</span>request<span style="color: #007700">.</span>onreadystatechange&nbsp;<span style="color: #007700">=&nbsp;function&nbsp;()&nbsp;{
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(</span>request<span style="color: #007700">.</span>readyState&nbsp;<span style="color: #007700">==&nbsp;</span>4&nbsp;<span style="color: #007700">&amp;&amp;&nbsp;</span>request<span style="color: #007700">.</span>status&nbsp;<span style="color: #007700">==&nbsp;</span>200<span style="color: #007700">)&nbsp;{
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>dataDisplay<span style="color: #007700">(</span>JSON<span style="color: #007700">.</span>parse<span style="color: #007700">(</span>request<span style="color: #007700">.</span>responseText<span style="color: #007700">));
+		}
+	};
+&nbsp;&nbsp;&nbsp;&nbsp;</span>request<span style="color: #007700">.</span>open<span style="color: #007700">(</span><span style="color: #DD0000">"GET"</span><span style="color: #007700">,&nbsp;</span>requestURL<span style="color: #007700">,&nbsp;</span>true<span style="color: #007700">);
+&nbsp;&nbsp;&nbsp;&nbsp;</span>request<span style="color: #007700">.</span>send<span style="color: #007700">();
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;</span>dataDisplay<span style="color: #007700">(</span>data<span style="color: #007700">)&nbsp;{
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;text&nbsp;<span style="color: #007700">=&nbsp;</span><span style="color: #DD0000">''</span><span style="color: #007700">;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>text&nbsp;<span style="color: #007700">+=&nbsp;</span>data<span style="color: #007700">.</span>squadName&nbsp;<span style="color: #007700">+&nbsp;</span><span style="color: #DD0000">'&lt;br&gt;'</span><span style="color: #007700">;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>text&nbsp;<span style="color: #007700">+=&nbsp;</span>data<span style="color: #007700">.</span>homeTown&nbsp;<span style="color: #007700">+&nbsp;</span><span style="color: #DD0000">'&lt;br&gt;'</span><span style="color: #007700">;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(&nbsp;....&nbsp;)&nbsp;{
+		}&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>document<span style="color: #007700">.</span>getElementById<span style="color: #007700">(</span><span style="color: #DD0000">"div1"</span><span style="color: #007700">).</span>innerHTML&nbsp;<span style="color: #007700">=&nbsp;</span>text<span style="color: #007700">;
+	}
+</span>&lt;/script&gt;</span>
+</code>
+</pre>                        <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+<span style="color: #FF8000">//&nbsp;*****&nbsp;วิธีที่&nbsp;2&nbsp;*****
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #007700">function&nbsp;</span>your_function_name<span style="color: #007700">(</span>data<span style="color: #007700">)&nbsp;{
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #FF8000">//&nbsp;your&nbsp;code&nbsp;
+	</span><span style="color: #007700">}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>fetch<span style="color: #007700">(</span><span style="color: #DD0000">'your_data_file.json'</span><span style="color: #007700">)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</span>then<span style="color: #007700">(</span>response&nbsp;<span style="color: #007700">=&gt;&nbsp;</span>response<span style="color: #007700">.</span>json<span style="color: #007700">())
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</span>then<span style="color: #007700">(</span>data&nbsp;<span style="color: #007700">=&gt;&nbsp;</span>your_function_name<span style="color: #007700">(</span>data<span style="color: #007700">))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.catch(</span>error&nbsp;<span style="color: #007700">=&gt;&nbsp;</span>console<span style="color: #007700">.</span>log<span style="color: #007700">(</span><span style="color: #DD0000">'error'</span><span style="color: #007700">,&nbsp;</span>error<span style="color: #007700">));
+
+</span>&lt;/script&gt;</span>
+</code>
+</pre>    
+                    </ol>
+                </div>     
+                
+                <!---- section  3 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. การจัดการกับข้อมูลใน Local Storage </h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>สร้างแบบฟอร์มสำหรับรับข้อมูล มีข้อมูลดังนี้</li>
+                        <p class="code"> <code><span style="color: #0000BB">
+&lt;form&nbsp;id="myForm"&nbsp;role="form"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="form-group"&gt;&nbsp;&lt;label&nbsp;for='FirstName'&gt;ชื่อ:&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="text"&nbsp;class="form-control"&nbsp;id="FirstName"&nbsp;name="FirstName"&nbsp;/&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="form-group"&gt;&lt;label&nbsp;for='LastName'&gt;นามสกุล:&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="text"&nbsp;class="form-control"&nbsp;id="LastName"&nbsp;name="LastName"&nbsp;/&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="form-group"&gt;&lt;label&nbsp;for='Address'&gt;ที่อยู่&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;textarea&nbsp;cols="20"&nbsp;class="form-control"&nbsp;rows="5"&nbsp;id="Address"&nbsp;name="Address"&gt;&lt;/textarea&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="form-group"&gt;&lt;label&nbsp;for='Country'&gt;ประเทศ:&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;select&nbsp;id="Country"&nbsp;name="Country"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="000"&nbsp;selected="selected"&gt;[เลือกประเทศ]&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Thailand"&gt;Thailand&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Vietnam"&gt;Vietnam&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Laos"&gt;Laos&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Malaysia"&gt;Malaysia&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Singapore"&gt;Singapore&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Philippines"&gt;Philippines&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Myanmar"&gt;Myanmar&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Cambodia"&gt;Cambodia&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Indonesia"&gt;Brunei&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value="Indonesia"&gt;Indonesia&lt;/option&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/select&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&lt;/form&gt;
+<br>&lt;button&nbsp;onclick="SaveDatInForm()"&gt;Save&nbsp;data&lt;/button&gt;
+<br>&lt;button&nbsp;onclick="showLocalData()"&gt;Show&nbsp;data&lt;/button&gt;</span>
+</code> </p>
+                        <li>JavaScript สำหรับบันทึก และอ่านข้อมูลจาก Local Storage</li>
+                                                 
+                        <pre id="code_highlighted"><code><span style="color: #0000BB">
+&lt;script&gt;&nbsp;
+
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #007700">function&nbsp;</span>SaveDatInForm<span style="color: #007700">()&nbsp;{
+	&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;fname&nbsp;<span style="color: #007700">=&nbsp;</span>document<span style="color: #007700">.</span>getElementById<span style="color: #007700">(</span><span style="color: #DD0000">"FirstName"</span><span style="color: #007700">).</span>value<span style="color: #007700">;
+	&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;lname&nbsp;<span style="color: #007700">=&nbsp;</span>document<span style="color: #007700">.</span>getElementById<span style="color: #007700">(</span><span style="color: #DD0000">"LastName"</span><span style="color: #007700">).</span>value<span style="color: #007700">;
+	&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #FF8000">//&nbsp;save&nbsp;data&nbsp;to&nbsp;local&nbsp;storage
+	&nbsp;&nbsp;&nbsp;&nbsp;</span>localStorage<span style="color: #007700">.</span>setItem<span style="color: #007700">(</span><span style="color: #DD0000">'userFirstName'</span><span style="color: #007700">,</span>fname<span style="color: #007700">);
+	&nbsp;&nbsp;&nbsp;&nbsp;</span>alert<span style="color: #007700">(</span><span style="color: #DD0000">"Data&nbsp;saved"</span><span style="color: #007700">);
+	}
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;</span>showLocalData<span style="color: #007700">(){
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #FF8000">//&nbsp;load&nbsp;data&nbsp;from&nbsp;local&nbsp;storage
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>let&nbsp;<span style="color: #007700">fn&nbsp;=&nbsp;</span>localStorage<span style="color: #007700">.</span>getItem<span style="color: #007700">(</span><span style="color: #DD0000">'userFirstName'</span><span style="color: #007700">);
+	}
+</span>&lt;/script&gt;</span>
+</code>
+</pre> 
+                        
+                    </ol>
+                </div> 
+
+            </div>
+         <h1>แบบฝึกหัด</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li>[/lab5/1] ให้สร้างเอกสาร JSON ของชุดข้อมูลที่กำหนดให้ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/json/employees.json">employees.json</a> และให้สร้างเว็ปเพื่อแสดงข้อมูลเป็นตาราง ดังตัวอย่าง</li> 
+                    <img style="Max-Width:800px" src="./Lab 5, Handling the Front-End Data_files/employees-sample.png">  
+                                     
+                    <li>[/lab5/2] ให้สร้างเว็ปเพื่อแสดงแสดงข้อมูลคะแนนนักศึกษา 3 วิชา จากไฟล์ JSON ให้ครบทุกข้อมูล ให้ใช้ไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/json/student-score.json">student-score.json</a> ในไฟล์มีโครงสร้างข้อมูลตามที่กำหนดไว้ หากนักศึกษาเป็นชายให้ใช้ภาพ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/images/img_male.png">Male</a> และหากนักศึกษาเป็นหญิงให้ใช้ภาพ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/images/img_female.png">Female</a>   ตัวอย่างผลลัพธ์</li>  
+                    <img style="Max-Width:850px" src="./Lab 5, Handling the Front-End Data_files/student-cards.png">      
+                    <li>[/lab5/3] จากไฟล์ข้อมูลข้อสอบที่กำหนดให้ <a href="http://webdev.it.kmitl.ac.th/lab/lab5/json/questionAnswerData.json">questionAnswerData.json</a> ให้สร้างแบบทดสอบแบบหลายตัวเลือก ในโจทย์แต่ละข้อผู้ใช้สามารถเลือกคำตอบได้เพียงคำตอบเดียวเท่านั้น ดังภาพตัวอย่าง</li>
+                    <img style="Max-Width:800px" src="./Lab 5, Handling the Front-End Data_files/questions-sample.png">  
+                   
+                    <li>[/lab5/4] ให้สร้าง Form โดยใช้ HTML และให้จัด Form ด้วย Bootstrap และ CSS ให้เหมาะสม แล้วให้ใช้ JavaScript อ่านข้อมูลจากฟอร์ม แล้วบันทึกข้อมูลลง Local Storage หลังจากนั้นให้อ่านข้อมูล จาก Local Storage แล้วแสดงข้อมูลทุกรายการที่บันทึกไว้ ให้นักศึกจัดรูปแบบการแสดงผลเองให้สวยงาม รายการป้อนข้อมูลมีดังนี้ หมายเลขบัตรประชาชน คำนำหน้านาม(ผู้ใช้เลือกได้) ชื่อ นามสกุล ที่อยู่ ตำบล/แขวง อำเภอ/เขต จังหวัด(ผู้ใช้เลือกได้) รหัสไปรษณีย์  </li>
+                                                   
+                    </ol>
+                </div>
+            </div>    
+        </div>
+
+
+        <h1>ไฟล์เอกสารสรุปย่อ(Cheat sheet) ที่มีให้ในการสอบกลางภาค</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li><a target="_blank" href="http://webdev.it.kmitl.ac.th/lab/lab5/midterm/html-cheat-sheet.pdf">HTML</a></li>
+                    <li><a target="_blank" href="http://webdev.it.kmitl.ac.th/lab/lab5/midterm/css-cheat-sheet.pdf">CSS</a></li>
+                    <li><a target="_blank" href="http://webdev.it.kmitl.ac.th/lab/lab5/midterm/js-cheat-sheet.pdf">JavaScript</a></li>
+     
+                </ol>
+                </div>
+            </div>    
+        </div>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                    <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                    <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li> 
+                    <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap 3 Tutorial</a></li>
+     
+                </ol>
+                </div>
+            </div>    
+        </div>
+            <hr>
+            <footer>
+                <div class="row">
+                    <div class="col-md-*">
+                        <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                    </div>
+                </div>
+            </footer>
+
+
+</div></div></body></html>

@@ -1,0 +1,22 @@
+.mystyle {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  background-color: rgb(252, 222, 249);
+  color: rgb(61, 57, 57);
+  font-weight: bold;
+  border-color: rgb(187, 135, 222);
+  padding: 20px;
+}
+.mystyle:hover {
+    transform: scale(1.01);
+    transition: 0.7s;
+    display: flex;
+    align-items: center;
+    text-align: start;
+    background-color: rgb(252, 222, 249);
+    color: rgb(61, 57, 57);
+    font-weight: bold;
+    border-color: rgb(187, 135, 222);
+    padding: 20px;
+}

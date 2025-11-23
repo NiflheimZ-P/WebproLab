@@ -1,0 +1,298 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab7/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/bootstrap.min.css">
+    <script src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/pagestyles.css">
+    <style>
+        .jscode {
+            font-family: Ubuntu, sans-serif;
+            font-size: 22px;
+            background-color: rgb(230, 230, 250);
+            ;
+            /* background-color: rgb(235, 235, 250); */
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .cmd {
+            font-family: Consolas, sans-serif;
+            font-size: 22px;
+            background-color: rgb(210, 200, 200);
+            ;
+            /* background-color: rgb(235, 235, 250); */
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        article {
+            padding-top: 20px;
+        }
+    </style>
+
+    <title>Fundamental Web Programming :: Lab 7, Back-end Development with Node.JS</title>
+
+</head>
+
+<body>
+
+    <!-- Main jumbotron for a primary marketing message or call to action -->
+    <div class="jumbotron">
+        <div class="container">
+            <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+            <h2>เรื่อง : Back-end Development with Node.JS</h2>
+        </div>
+    </div>
+    <article>
+
+        <div class="container">
+            <h1>การฝึกปฎิบัติ</h1>
+            <div class="panel-group">
+                <div class="panel panel-default">
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">1. การติดตั้ง Node.js </h4>
+                        <p>Node.js เป็น platform ที่เขียนด้วย JavaScript ในกรณีที่ต้องการติดตั้ง Node.js บนเครื่อง สามารถทำได้ดังนี้
+                            ดาวน์โหลด <a href="https://nodejs.org/en/download/prebuilt-installer">Node.js</a> สำหรับ Windows โดยเลือก Windows Installer (.msi) หรือ <a href="http://webdev.it.kmitl.ac.th/lab/lab7/files/node-v20.16.0-x64.msi">Node.JS 20.16 LTS</a> ควรเลือก LTS เวอร์ชั่น</p>
+                        <img style="Max-Width:750px" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/node-1a.png">
+                        <p>หากใช้ระบบปฏิบัติการอื่น ให้เลือกเวอร์ชั่นให้เหมาะสม</p>
+                    </div>
+
+                    <div class="panel-heading">
+                        <h4 class="panel-title">2. การทดสอบ Node.js และการใช้งาน terminal</h4>
+                        <ol type="a">
+                            <li>พิมพ์คำสั่ง terminal หรือ cmd ในการค้นหา แล้วเลือก command prompt</li>
+                            <img style="Max-Width:750px" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/node-2a.png">
+                            <li>คำสั่งพื้นฐานการใช้งาน terminal เช่น cd mkdir del rm </li>
+                            <p class="cmd"> <code><span style="color: #000000">
+//&nbsp;สร้าง&nbsp;directory
+<br>mkdir&nbsp;&lt;directory-name&gt;
+<br>//&nbsp;เข้าใช้&nbsp;directory&nbsp;
+<br>cd&nbsp;&lt;directory-name&gt;
+<br>//&nbsp;กลับ&nbsp;cd&nbsp;directory&nbsp;ก่อนหน้า&nbsp;
+<br>cd&nbsp;..&nbsp;
+<br>//&nbsp;ลบ&nbsp;directory
+<br>rm&nbsp;&nbsp;&lt;directory-name&gt;
+<br>//&nbsp;ลบไฟล์&nbsp;
+<br>del&nbsp;&lt;file-name&gt;
+<br></span>
+</code> </p>
+                            <li>ทดสอบการใช้ Node.JS ผ่าน terminal</li>
+                            <p class="cmd"> <code><span style="color: #000000">
+node&nbsp;-v
+<br></span>
+</code> </p>
+                            <li>การติดตั้ง package โดยใช้ node package manager (npm) ผ่าน terminal</li>
+                            <p class="cmd"> <code><span style="color: #000000">
+npm&nbsp;init&nbsp;-y
+<br>npm&nbsp;install&nbsp;express</span>
+</code> </p>
+                            <li>พิมพ์คำสั่งใน terminal/cmd </li>
+                        </ol>
+                    </div>
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">3. การสร้าง Web Server</h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+                            <li>สร้างไฟล์ server.js เนื้อหาในไฟล์มีดังนี้ </li>
+                            <p class="code"> <code><span style="color: #000000">
+const&nbsp;http&nbsp;=&nbsp;require('http')&nbsp;
+<br>const&nbsp;port&nbsp;=&nbsp;process.env.PORT&nbsp;||&nbsp;3000&nbsp;
+<br>&nbsp;
+<br>const&nbsp;server&nbsp;=&nbsp;http.createServer((req,&nbsp;res)&nbsp;=&gt;&nbsp;{&nbsp;
+<br>&nbsp;&nbsp;res.writeHead(200,&nbsp;{&nbsp;'Content-Type':&nbsp;'text/plain'&nbsp;})&nbsp;
+<br>&nbsp;&nbsp;res.end('Hello&nbsp;world!')&nbsp;
+<br>})&nbsp;
+<br>&nbsp;
+<br>server.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;console.log(`server&nbsp;started&nbsp;on&nbsp;
+<br>port&nbsp;${port};&nbsp;`&nbsp;+&nbsp;'press&nbsp;Ctrl-C&nbsp;to&nbsp;terminate....'))</span>
+</code> </p>
+                            <li>ทดสอบการทำงานด้วยการพิมพ์ http://localhost:3000 บน browser</li>
+
+                        </ol>
+                    </div>
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">4. การใช้ static resources บน web server </h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+                            <li>สร้าง function serveStaticFile() ดังนี้</li>
+                            <p class="code"> <code><span style="color: #000000">
+
+<br>const&nbsp;fs&nbsp;=&nbsp;require('fs')&nbsp;
+<br>
+<br>function&nbsp;serveStaticFile(res,&nbsp;path,&nbsp;contentType,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;responseCode&nbsp;=&nbsp;200)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;fs.readFile(__dirname&nbsp;+&nbsp;path,&nbsp;(err,&nbsp;data)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.writeHead(500,&nbsp;{&nbsp;'Content-Type':&nbsp;'text/plain'&nbsp;})
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;res.end('500&nbsp;-&nbsp;Internal&nbsp;Error')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.writeHead(responseCode,&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Content-Type':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;contentType
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.end(data)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>}&nbsp;</span>
+</code> </p>
+
+                            <li>แก้ไขส่วน createServer ดังนี้</li>
+                            <p class="code"> <code><span style="color: #000000">
+const&nbsp;server&nbsp;=&nbsp;http.createServer((req,res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;path&nbsp;=&nbsp;req.url.replace(/\/?(?:\?.*)?$/,&nbsp;'').toLowerCase()
+<br>&nbsp;&nbsp;&nbsp;&nbsp;switch(path)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/home.html',&nbsp;'text/html')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'/about':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/about.html',&nbsp;'text/html')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'/img/panda-logo.png':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/img/panda-logo.png',&nbsp;'image/png')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/404.html',&nbsp;'text/html',&nbsp;404)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;})
+<br>&nbsp;&nbsp;</span>
+</code> </p>
+                            <li>สร้าง directory ชื่อ public เพื่อเก็บไฟล์ home.html panda-logo.png 404.html และ about.html หรือ ดาวน์โหลดไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab7/public.zip">public.zip</a></li>
+                            <p class="code"> <code><span style="color: #000000">
+const&nbsp;server&nbsp;=&nbsp;http.createServer((req,res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;path&nbsp;=&nbsp;req.url.replace(/\/?(?:\?.*)?$/,&nbsp;'').toLowerCase()
+<br>&nbsp;&nbsp;&nbsp;&nbsp;switch(path)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/home.html',&nbsp;'text/html')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'/about':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/about.html',&nbsp;'text/html')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;'/img/panda-logo.png':
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/img/panda-logo.png',&nbsp;'image/png')
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serveStaticFile(res,&nbsp;'/public/404.html',&nbsp;'text/html',&nbsp;404)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;})
+<br>&nbsp;&nbsp;</span>
+</code> </p>
+
+                            <li>ทดสอบการทำงานด้วยการพิมพ์ http://localhost:3000 บน browser</li>
+                        </ol>
+                    </div>
+                    <!---- section  1 --->
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">5. การใช้งาน Express.JS ร่วมกับ Node.js</h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+                            <li>สร้างไฟล์ index.js เนื้อหาในไฟล์มีดังนี้ </li>
+                            <p class="code"> <code><span style="color: #000000">
+const&nbsp;express&nbsp;=&nbsp;require('express')
+<br>const&nbsp;app&nbsp;=&nbsp;express()
+<br>const&nbsp;port&nbsp;=&nbsp;3000
+<br>
+<br>app.get('/hello',&nbsp;function(req,&nbsp;res){
+<br>&nbsp;&nbsp;res.send("Hello&nbsp;World!");
+<br>});
+<br>
+<br>app.post('/hello',&nbsp;function(req,&nbsp;res){
+<br>&nbsp;&nbsp;res.send("You&nbsp;just&nbsp;called&nbsp;the&nbsp;post&nbsp;method&nbsp;at&nbsp;'/hello'!\n");
+<br>});
+<br>
+<br>app.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;console.log(`Server&nbsp;is&nbsp;running&nbsp;on&nbsp;port&nbsp;${port}`)
+<br>})</span>
+</code> </p>
+                            <li>การทำ routing ด้วย Express.JS สร้าง directory ชื่อ public หรือดาวน์โหลด <a href="http://webdev.it.kmitl.ac.th/lab/lab7/public.zip">public.zip</a></li>
+                            <p class="code"> <code><span style="color: #000000">
+const&nbsp;path&nbsp;=&nbsp;require('path');
+<br>
+<br>//&nbsp;create&nbsp;directory&nbsp;'public'
+<br>app.use(express.static('public'));
+<br>app.use(express.static('images'));
+<br>
+<br>//&nbsp;Without&nbsp;middleware
+<br>app.get('/',&nbsp;function(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.sendFile(path.join(__dirname,&nbsp;'/public/home.html'));
+<br>});
+<br></span>
+</code> </p>
+                            <li>ทดสอบการทำงานด้วยการพิมพ์ http://localhost:3000 บน browser</li>
+                        </ol>
+                    </div>
+
+
+                </div>
+                <h1>แบบฝึกหัด</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <ol type="1">
+                                <li>[/lab7/1] ให้สร้างเว็บด้วย Node.JS ที่มีเมนูที่สามารถเชื่อมโยงไปยังหน้าอื่นได้ 4 หน้า <br>
+                                    เมื่อผู้ใช้เลือกเมนู ให้ไปยังหน้าเลือกนั้นโดยแสดงภาพอย่างน้อย 2 ภาพ และมีลิงก์ที่สามารถกลับมาหน้าหลักได้<br>
+                                    ให้กำหนดเนื้อหาของเว็บเอง กำหนดให้ไฟล์หลักชื่อ <b>index.js</b> เท่านั้น</li>
+                                <img style="Max-Width:60%" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/7ex-1.png">
+                                <img style="Max-Width:30%" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/7ex-2.png">
+                                <img style="Max-Width:30%" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/7ex-3.png">
+                                <img style="Max-Width:30%" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/7ex-4.png">
+                                <img style="Max-Width:30%" src="./Fundamental Web Programming __ Lab 7, Back-end Development with Node.JS_files/7ex-5.png">
+
+
+
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+ 
+
+
+                <h1>เอกสารประกอบ</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <ol type="1">
+                                <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                                <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                                <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                                <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap 3 Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/nodejs/">Node.js Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.tutorialspoint.com/nodejs/index.htm">Node.js by TutorialsPoint</a></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <footer>
+                    <div class="row">
+                        <div class="col-md-*">
+                            <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                        </div>
+                    </div>
+                </footer>
+    </div></div></article>
+
+
+</body></html>

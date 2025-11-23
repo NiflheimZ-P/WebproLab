@@ -1,0 +1,323 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab9/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 9, MySQL database &amp; Template Engine_files/bootstrap.min.css">
+    <script src="./Fundamental Web Programming __ Lab 9, MySQL database &amp; Template Engine_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 9, MySQL database &amp; Template Engine_files/pagestyles.css">
+    <style>
+        .jscode {
+            font-family: Ubuntu, sans-serif;
+            font-size: 22px;
+            background-color: rgb(230, 230, 250);
+            ;
+            /* background-color: rgb(235, 235, 250); */
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 20px;
+        }
+        pre {
+            font-family: Ubuntu, sans-serif;
+            font-size: 22px;
+            background-color: rgb(230, 230, 250);
+            ;
+            /* background-color: rgb(235, 235, 250); */
+            padding-top: 2px;
+            padding-bottom: 2px;
+            padding-left: 20px;
+        }
+
+        .cmd {
+            font-family: Consolas, sans-serif;
+            font-size: 22px;
+            background-color: rgb(210, 200, 200);
+            ;
+            /* background-color: rgb(235, 235, 250); */
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        article {
+            padding-top: 20px;
+        }
+
+        p {
+            padding-top : 10px;
+            padding-left: 10px;
+            padding-bottom: 10px;
+            
+        }
+    </style>
+
+    <title>Fundamental Web Programming :: Lab 9, MySQL database &amp; Template Engine</title>
+
+</head>
+
+<body>
+    
+    <div class="jumbotron">
+        <div class="container">
+            <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+            <h2>เรื่อง : MySQL database &amp; Template Engine</h2>
+        </div>
+    </div>
+    <article>
+
+        <div class="container">
+            <h1>การฝึกปฎิบัติ</h1>
+            <div class="panel-group">
+                <div class="panel panel-default">
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">1. การติดตั้ง package สำหรับ MySQL database ร่วมกับ Node.js</h4>
+                        <!-- <p>Express.JS เป็น Application Framework ซึ่งทำงานร่วมกับ Node.Js สำหรับการพัฒนาเว็บไซต์ที่ได้รับความนิยมมาก</p> -->
+                        <p class="cmd"> <code><span style="color: #000000">
+npm&nbsp;init&nbsp;-y
+<br>npm&nbsp;install&nbsp;mysql&nbsp;express&nbsp;ejs</span>
+</code></p>
+                        
+                    </div>
+
+                    <div class="panel-heading">
+                        <h4 class="panel-title">2. การเตรียมข้อมูลเพื่อใช้งาน สร้าง table instructor ตามข้อมูลที่กำหนด</h4>
+                        <ol type="a">
+                            <p>ให้สร้าง table instructor ในฐานข้อมูลในเครื่อง ด้วยการ import จากข้อมูลที่ได้สร้างไว้แล้ว <a target="_blank" href="http://10.0.15.21/phpmyadmin/">เข้าใช้ฐานข้อมูล</a></p>
+                            <img style="Max-Width:50%" src="./Fundamental Web Programming __ Lab 9, MySQL database &amp; Template Engine_files/instructor.png"> 
+                        
+                        </ol>
+                    </div>
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">3. การเชื่อมต่อฐานข้อมูลและแสดงข้อมูล ในฐานข้อมูล MySQL</h4>
+                    </div>
+                    <div class="panel-heading">
+                    <p style="background-color:lightpink"><b>ให้กำหนดการเข้าใช้งานฐานข้อมูลดังนี้</b><br>  
+                        host: "10.0.15.21", <br>
+                        user: "user ของนักศึกษา",<br>
+                        password: "password ของนักศึกษา",<br> 
+                        database: "ชื่อ database ของนักศึกษา"<br>
+                    </p>
+                        <ol type="a">
+                            <li>สร้างไฟล์ index.js </li> 
+                            <p class="code"> <code><span style="color: #000000">
+//&nbsp;index.js
+<br>
+<br>const&nbsp;express&nbsp;=&nbsp;require('express');
+<br>const&nbsp;path&nbsp;=&nbsp;require('path');
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>const&nbsp;port&nbsp;=&nbsp;3000;
+<br>
+<br>//&nbsp;เพิ่มใช้งานไฟล์
+<br>const&nbsp;conn&nbsp;=&nbsp;require('./dbconn.js');
+<br>
+<br>//&nbsp;static&nbsp;resourse&nbsp;&amp;&nbsp;template&nbsp;engine
+<br>
+<br>
+<br>//&nbsp;routing&nbsp;
+<br>
+<br>
+<br>
+<br>app.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(`listening&nbsp;to&nbsp;port&nbsp;${port}`);
+<br>});&nbsp;</span>
+</code></p>                       
+                            <li>สร้างไฟล์ dbconn.js </li> 
+                            <p class="code"> <code><span style="color: #000000">
+//&nbsp;dbconn.js
+<br>
+<br>const&nbsp;mysql&nbsp;=&nbsp;require('mysql');
+<br>const&nbsp;conn&nbsp;=&nbsp;mysql.createConnection({
+<br>&nbsp;&nbsp;&nbsp;&nbsp;host:&nbsp;"10.0.15.21",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;user:&nbsp;"s6607xxxx",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;password:&nbsp;"xxxxxxx",&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;database:&nbsp;"6607xxxx"
+<br>});
+<br>
+<br>//&nbsp;open&nbsp;the&nbsp;MySQL&nbsp;connection
+<br>conn.connect(error&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(error)&nbsp;throw&nbsp;error;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log("Successfully&nbsp;connected&nbsp;to&nbsp;the&nbsp;database.");
+<br>});
+<br>
+<br>module.exports&nbsp;=&nbsp;conn;</span>
+</code></p>    
+                            
+                            <li>การสร้าง table และเพิ่มข้อมูลใน table </li> 
+                            <p class="code"> <code><span style="color: #000000">
+app.get('/create',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;create&nbsp;table&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;sql&nbsp;=`&nbsp;SQL&nbsp;command&nbsp;`;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;conn.query(sql,&nbsp;function&nbsp;(err,&nbsp;result)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;throw&nbsp;err;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("Created&nbsp;successfully.");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;insert&nbsp;data&nbsp;into&nbsp;table&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>})
+<br></span>
+</code></p> 
+                            
+                            <li>เพิ่มส่วนใช้งานไฟล์ และ template engine</li> 
+                            <p class="code"> <code><span style="color: #000000">
+//&nbsp;static&nbsp;resourse
+<br>app.use(express.static('public'));
+<br>//&nbsp;Set&nbsp;EJS&nbsp;as&nbsp;templating&nbsp;engine
+<br>app.set('view&nbsp;engine',&nbsp;'ejs');</span>
+</code></p>
+                            <li>สร้างไฟล์ show.ejs ไว้ใน views</li>
+                            <p class="code"> <code><span style="color: #000000">
+//views/show.ejs
+<br>
+<br>&lt;body&gt;
+<br>&lt;!--&nbsp;สร้างตารางสำหรับแสดงข้อมูล&nbsp;--&gt;
+<br>
+<br>&lt;%&nbsp;data.forEach((item)=&gt;{&nbsp;%&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;%=item.id%&gt;&nbsp;&lt;%=item.name%&gt;
+<br>
+<br>&lt;%&nbsp;});&nbsp;%&gt;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&lt;/body&gt;
+<br></span>
+</code> </p>
+                            
+                            <li>สร้าง routing เพื่อแสดงข้อมูล </li>
+                            <p class="code"> <code><span style="color: #000000">
+app.get('/show',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;ให้แสดงข้อมูล&nbsp;จาก&nbsp;table&nbsp;instructor&nbsp;และ&nbsp;teaches
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;ดังนี้&nbsp;ID&nbsp;name&nbsp;dept_name&nbsp;course_id&nbsp;semester&nbsp;year
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;sql&nbsp;=&nbsp;'select&nbsp;*&nbsp;from&nbsp;.....&nbsp;';
+<br>&nbsp;&nbsp;&nbsp;&nbsp;conn.query(sql,&nbsp;function&nbsp;(err,&nbsp;result,&nbsp;fields)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;throw&nbsp;err;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.render('show',&nbsp;{&nbsp;data:&nbsp;result&nbsp;})
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.end()
+<br>&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>});</span>
+</code> </p>
+                            
+                            <li>ทดสอบการทำงาน http://localhost:3000/show บน browser</li>
+                        </ol>
+                    </div>
+
+                    <!---- section  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">4. การสร้างฟอร์มเพื่อรับข้อมูลและบันทึกลงฐานข้อมูล</h4>
+                    <!-- <p></p> -->
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">           
+                            <li>สร้างไฟล์ form.html ไว้ใน public ดังนี้</li>
+                            <p class="code"> <code><span style="color: #000000">
+&lt;!--&nbsp;public/form.html&nbsp;--&gt;
+<br>
+<br>&lt;form&nbsp;action="/process_get"&nbsp;method="GET"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;ID&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="id"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="name"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Dept.&nbsp;Name&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="deptname"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Salary&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="salary"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="submit"&nbsp;value="Submit"&gt;
+<br>&lt;/form&gt;
+<br></span>
+</code> </p>                
+                            <li>สร้าง routing เพื่อเข้าถึงฟอร์ม ดังนี้</li>
+                            <p class="code"> <code><span style="color: #000000">
+app.get('/form',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.sendFile(path.join(__dirname,&nbsp;"/public/form.html"));
+<br>});
+<br></span>
+</code> </p>
+                            <li>ทดสอบการทำงาน http://localhost:3000/form บน browser</li>
+                            <li>สร้าง routing เมื่อ submit ข้อมูลในฟอร์ม ดังนี้</li>
+                            <p class="code"> <code><span style="color: #000000">
+//&nbsp;
+<br>app.get('/process_get',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;formdata&nbsp;=&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id:&nbsp;req.query.id,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&nbsp;req.query.name,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...
+<br>&nbsp;&nbsp;&nbsp;&nbsp;};
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(formdata);&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;sql&nbsp;=&nbsp;`INSERT&nbsp;INTO&nbsp;instructor&nbsp;.....&nbsp;&nbsp;`;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(sql);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;conn.query(sql,&nbsp;function&nbsp;(err,&nbsp;result)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;throw&nbsp;err;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("a&nbsp;record&nbsp;inserted");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>})</span>
+</code> </p>
+                
+                            
+                        </ol>
+                    </div>
+                    <!---- section  1 --->
+
+                </div>
+                <h1>แบบฝึกหัด</h1>
+                <div class="panel-group">
+                    <p style="background-color:lightgray">
+                        <b>การส่งงาน :</b> ให้ zip ไฟล์ของโจทย์แต่ละข้อเป็นไฟล์เดียวกัน ใช้ชื่อไฟล์ index.zip แล้วใส่ไว้ใน folder ของโจทย์แต่ละข้อ ตามที่กำหนดไว้ กำหนดให้ไฟล์หลักชื่อ index.js เท่านั้น</p>
+                    
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <ol type="1">
+                                <li>[/lab9/1] ให้สร้างเว็บด้วย Node.JS เพื่อลงทะเบียนผู้ใช้งาน</li>
+                                <p>- ข้อมูลที่ผู้ใช้งานประกอบด้วย username passpword email firstname lastname age address และ phone <br>
+                                 - ให้สร้างตารางไว้ในฐานข้อมูลชื่อ Users <br> - กำหนดประของข้อมูลแต่ละรายการเองให้ความเหมาะสม</p>
+                                <li>[/lab9/2] จากข้อมูลในข้อ 9.1 ให้สร้างเว็บด้วย Node.JS เพื่อตรวจสอบการเข้าใช้งานของผู้ใช้ (Sign-in) โดยให้ </li>
+                                <p> - ผู้ใช้ป้อน username หรือ email (ผู้ใช้เลือกป้อนได้) และ password <br>
+                                - เมื่อผู้ใช้คลิก Sign-in ให้ตรวจสอบ ข้อมูลว่าตรงกับในฐานข้อมูลหรือไม่ <br>
+                                - หากไม่พบ ให้แจ้งว่า "ไม่พบบัญชีผู้ใช้" <br>
+                                - หาก password ไม่ตรงกับในฐานข้อูล ให้แจ้งว่า "รหัสผ่านไม่ถูกต้อง" <br>  
+                                </p> 
+                                <li>[/lab9/3] ให้สร้างเว็บด้วย Node.JS เพื่อแสดงรายชื่อเพลงทั้งหมด โดยให้แสดง ชื่อเพลง ปีที่ออก และ ประเภทอัลบั้ม ให้ตกแต่งเว็บที่สร้างขึ้นด้วย Bootstrap และ CSS ให้ใช้ข้อมูลจาก table artists และ songs</li>
+                                <img style="Max-Width:80%" src="./Fundamental Web Programming __ Lab 9, MySQL database &amp; Template Engine_files/lab10-hw3-1.png">  
+                                <!-- <li>[/lab9/4] ให้สร้างเว็บด้วย Node.JS ร่วมกับ template engine ที่แสดงข้อมูลที่กำหนดให้ <a href="employees.json">employees.json</a> ในรูปแบบตาราง กำหนดให้ไฟล์หลักชื่อ <b>index.js</b> เท่านั้น</li>
+                                <img style="Max-Width:95%" src="images/lab8-hw2.png">            -->
+                                                
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <h1>เอกสารประกอบ</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <ol type="1">
+                                <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                                <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                                <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                                <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap 3 Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.w3schools.com/nodejs/">Node.js Tutorial</a></li>
+                                <li><a target="_blank" href="https://www.tutorialspoint.com/nodejs/index.htm">Node.js by TutorialsPoint</a></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <footer>
+                    <div class="row">
+                        <div class="col-md-*">
+                            <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                        </div>
+                    </div>
+                </footer>
+    </div></div></article>
+
+
+</body></html>

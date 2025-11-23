@@ -1,0 +1,341 @@
+
+<!-- saved from url=(0039)http://webdev.it.kmitl.ac.th/lab/lab12/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 13 _ Sessions &amp; Cookies Management_files/bootstrap.min.css">
+    <script src="./Lab 13 _ Sessions &amp; Cookies Management_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 13 _ Sessions &amp; Cookies Management_files/pagestyles.css">
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+    <title>Lab 13 : Sessions &amp; Cookies Management</title>
+
+</head>
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : Lab 12 : Sessions &amp; Cookies Management</h2>
+    </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. การใช้งานเครื่องมือเสริม และการตั้งค่า SQLite กับ Node.JS สำหรับห้องปฏิบัติการ</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">                    
+                        <li>ให้ดาวน์โหลด <a href="http://10.0.15.21/lab/lab11/files/DB.Browser.for.SQLite-v3.13.0-win64.zip">DB Browser for SQLite</a> หรือ <a href="http://webdev.it.kmitl.ac.th/lab/lab12/files/SQLiteStudio-3.4.4-windows-x64-installer.exe">SQLite Studio</a></li>
+                       
+                        <li>การติดตั้ง package สำหรับใช้ Express express-session และ cookie-parser ร่วมกับ Node.js</li>
+                        <p class="cmd">
+                            <code><span style="color: #000000">
+npm&nbsp;init&nbsp;–y
+<br>npm&nbsp;install&nbsp;express&nbsp;express-session&nbsp;cookie-parser</span>
+</code>                        </p>
+
+                    </ol>
+                </div>
+
+                <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">2. การสร้างและใช้งาน cookies ด้วย Node.JS และ Expresss</h4>
+                </div>
+                <div class="panel-heading">
+                <ol type="a">
+                        <li>สร้างไฟล์ index.js สำหรับการเชื่อมต่อกับฐานข้อมูล SQLite</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+const&nbsp;express&nbsp;=&nbsp;require('express');
+<br>const&nbsp;cookieParser&nbsp;=&nbsp;require('cookie-parser');
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>const&nbsp;port&nbsp;=&nbsp;3000;
+<br>
+<br>app.use(cookieParser());
+<br>
+<br>app.get('/',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;
+<br>&nbsp;&nbsp;//&nbsp;parameters:&nbsp;req.cookies.cookie_name
+<br>&nbsp;&nbsp;let&nbsp;visits&nbsp;=&nbsp;parseInt(req.cookies.visits)&nbsp;||&nbsp;0;
+<br>&nbsp;&nbsp;visits++;
+<br>&nbsp;&nbsp;//&nbsp;set&nbsp;your&nbsp;cookie&nbsp;name
+<br>&nbsp;&nbsp;res.cookie('visits',&nbsp;visits,&nbsp;{&nbsp;maxAge:&nbsp;86400000&nbsp;});&nbsp;
+<br>&nbsp;&nbsp;//&nbsp;Set&nbsp;cookie&nbsp;expiration&nbsp;1000*60*60*24&nbsp;(1&nbsp;day)
+<br>
+<br>&nbsp;&nbsp;//&nbsp;Clearing&nbsp;the&nbsp;cookie
+<br>&nbsp;&nbsp;//&nbsp;res.clearCookie('visits');&nbsp;
+<br>
+<br>&nbsp;&nbsp;res.send(`You&nbsp;visited&nbsp;this&nbsp;page&nbsp;${visits}&nbsp;times.`);
+<br>&nbsp;&nbsp;
+<br>});
+<br>
+<br>app.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(`Starting&nbsp;node.js&nbsp;at&nbsp;port&nbsp;${port}`);
+<br>&nbsp;&nbsp;});
+<br></span>
+</code>                        </p>                             
+                    </ol>
+                </div>
+
+               
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. การสร้างและใช้งาน sessions ด้วย Node.JS และ Expresss</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                    <li>สร้างไฟล์ index.js</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+const&nbsp;express&nbsp;=&nbsp;require('express');
+<br>const&nbsp;cookieParser&nbsp;=&nbsp;require("cookie-parser");
+<br>const&nbsp;sessions&nbsp;=&nbsp;require('express-session');
+<br>const&nbsp;http&nbsp;=&nbsp;require('http');
+<br>const&nbsp;PORT&nbsp;=&nbsp;3000;
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>
+<br>//&nbsp;creating&nbsp;24&nbsp;hours&nbsp;from&nbsp;milliseconds
+<br>const&nbsp;oneDay&nbsp;=&nbsp;1000&nbsp;*&nbsp;60&nbsp;*&nbsp;60&nbsp;*&nbsp;24;
+<br>
+<br>//session&nbsp;middleware
+<br>app.use(sessions({
+<br>secret:&nbsp;"thisismysecretkey",
+<br>saveUninitialized:true,
+<br>cookie:&nbsp;{&nbsp;maxAge:&nbsp;oneDay&nbsp;},
+<br>resave:&nbsp;false
+<br>}));
+<br>
+<br>app.use(cookieParser());
+<br>
+<br>app.get('/',&nbsp;function(req,&nbsp;res){
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if(req.session.page_views){
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;req.session.page_views++;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send("You&nbsp;visited&nbsp;this&nbsp;page&nbsp;"&nbsp;+&nbsp;req.session.page_views&nbsp;+&nbsp;"&nbsp;times");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;req.session.page_views&nbsp;=&nbsp;1;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send("Welcome&nbsp;to&nbsp;this&nbsp;page&nbsp;for&nbsp;the&nbsp;first&nbsp;time!");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;});
+<br>&nbsp;
+<br>app.get('/set',function(req,&nbsp;res){
+<br>req.session.user&nbsp;=&nbsp;{&nbsp;name:'Johhn&nbsp;Doe'&nbsp;};
+<br>res.send('Session&nbsp;set&nbsp;'&nbsp;+&nbsp;req.sessionID);
+<br>});
+<br>
+<br>app.get('/get',function(req,&nbsp;res){
+<br>res.send(req.session.user);
+<br>});
+<br>
+<br>app.listen(PORT,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(`Server&nbsp;is&nbsp;running&nbsp;on&nbsp;http://localhost:${PORT}`);
+<br>});
+<br></span>
+</code>                        </p>                     
+
+                    </ol>
+                </div>
+                                
+                <div class="panel-heading">
+                    <h4 class="panel-title">4. ตังอย่างการใช้งาน sessions และ cookies ด้วย Node.JS และ Expresss ในการ log-in เข้าสู่ระบบ</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                    <li>สร้างไฟล์ index.js</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+
+<br>const&nbsp;express&nbsp;=&nbsp;require("express");
+<br>const&nbsp;session&nbsp;=&nbsp;require("express-session");
+<br>const&nbsp;cookieParser&nbsp;=&nbsp;require("cookie-parser");
+<br>const&nbsp;PORT&nbsp;=&nbsp;3000;
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>
+<br>//&nbsp;Middleware&nbsp;setup
+<br>app.use(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;session({
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;secret:&nbsp;"your-secret-key",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resave:&nbsp;false,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saveUninitialized:&nbsp;false,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>);
+<br>
+<br>app.use(cookieParser());
+<br>
+<br>//&nbsp;Middleware&nbsp;to&nbsp;check&nbsp;if&nbsp;the&nbsp;user&nbsp;is&nbsp;authenticated
+<br>const&nbsp;isAuthenticated&nbsp;=&nbsp;(req,&nbsp;res,&nbsp;next)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(req.session.user)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next();
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.redirect("/login");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>};
+<br>
+<br>//&nbsp;Routes
+<br>app.get("/",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.send(`Sessions&nbsp;and&nbsp;Cookies&nbsp;Example&nbsp;&lt;a&nbsp;href="/login"&gt;Click&nbsp;here&lt;/a&gt;&nbsp;to&nbsp;log-in.`);
+<br>});
+<br>
+<br>app.get("/login",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.sendFile(__dirname&nbsp;+&nbsp;"/login.html");
+<br>});
+<br>
+<br>app.post("/login",&nbsp;express.urlencoded({&nbsp;extended:&nbsp;true&nbsp;}),&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;username&nbsp;=&nbsp;req.body.username;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;password&nbsp;=&nbsp;req.body.password;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(username&nbsp;===&nbsp;"admin"&nbsp;&amp;&amp;&nbsp;password&nbsp;===&nbsp;"admin")&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Store&nbsp;user&nbsp;data&nbsp;in&nbsp;the&nbsp;session
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;req.session.user&nbsp;=&nbsp;username;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.cookie("sessionId",&nbsp;req.sessionID);
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.redirect("/profile");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send("Invalid&nbsp;credentials.&nbsp;Please&nbsp;try&nbsp;again.");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>});
+<br>
+<br>app.get("/profile",&nbsp;isAuthenticated,&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Retrieve&nbsp;user&nbsp;data&nbsp;from&nbsp;the&nbsp;session
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;username&nbsp;=&nbsp;req.session.user;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.send(`Welcome,&nbsp;${username}&nbsp;!&nbsp;&lt;a&nbsp;href="/logout"&gt;Logout&lt;/a&gt;`);
+<br>});
+<br>
+<br>app.get("/logout",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Destroy&nbsp;the&nbsp;session&nbsp;and&nbsp;redirect&nbsp;to&nbsp;the&nbsp;login&nbsp;page
+<br>&nbsp;&nbsp;&nbsp;&nbsp;req.session.destroy(()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.clearCookie("sessionId");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.redirect("/login");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});
+<br>
+<br>//&nbsp;Start&nbsp;the&nbsp;server
+<br>app.listen(PORT,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(`Server&nbsp;is&nbsp;running&nbsp;on&nbsp;http://localhost:${PORT}`);
+<br>});
+<br></span>
+</code>                        </p>
+                   
+                    <li>สร้างไฟล์ login.html</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;!--&nbsp;login.html&nbsp;--&gt;
+<br>
+<br>&lt;!DOCTYPE&nbsp;html&gt;
+<br>&lt;html&nbsp;lang="en"&gt;
+<br>
+<br>&lt;head&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset="UTF-8"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;name="viewport"&nbsp;content="width=device-width,&nbsp;initial-scale=1.0"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Login&lt;/title&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&lt;/head&gt;
+<br>
+<br>&lt;body&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;form&nbsp;action="/login"&nbsp;method="post"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Login&lt;/h2&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;label&nbsp;for="username"&gt;Username:&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="text"&nbsp;id="username"&nbsp;name="username"&nbsp;required&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;label&nbsp;for="password"&gt;Password:&lt;/label&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="password"&nbsp;id="password"&nbsp;name="password"&nbsp;required&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&nbsp;type="submit"&gt;Login&lt;/button&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;
+<br>&lt;/body&gt;
+<br>
+<br>&lt;/html&gt;
+<br></span>
+</code>                        </p>
+                   
+                    <li>คำสั่ง SQL สำหรับ SQLite database</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+CREATE&nbsp;TABLE&nbsp;users&nbsp;(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;username&nbsp;varchar(20)&nbsp;PRIMARY&nbsp;KEY&nbsp;NOT&nbsp;NULL,&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;password&nbsp;varchar(32)&nbsp;
+<br>);
+<br>
+<br>INSERT&nbsp;INTO&nbsp;users&nbsp;(username,&nbsp;password)&nbsp;
+<br>VALUES&nbsp;('....','....')&nbsp;;</span>
+</code>                        </p>
+                    
+                    <li>ใช้ SQLite database ที่สร้างขึ้น</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+//&nbsp;Connect&nbsp;to&nbsp;SQLite&nbsp;database
+<br>let&nbsp;db&nbsp;=&nbsp;new&nbsp;sqlite3.Database('your-db-filename.db',&nbsp;(err)&nbsp;=&gt;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error(err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log('Connected&nbsp;to&nbsp;the&nbsp;SQlite&nbsp;database.');
+<br>});</span>
+</code>                        </p>   
+                    
+                    <li>ตรวจสอบการ log-in โดยใช้ username และ password จาก SQLite database ที่สร้างขึ้น</li>
+                </ol></div>
+
+            </div>
+            <br>
+            <div class="container">
+                <h1>แบบฝึกหัด</h1> 
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <h4 class="panel-title">ให้เขียนโปรแกรมเพื่อสร้าง web application เพื่อป้อนข้อมูลพนักงาน ได้แก่ CustomerId FirstName LastName Address Phone Email โดยใช้ข้อมูลประกอบจาก <a href="http://webdev.it.kmitl.ac.th/lab/lab12/files/customers.db">customers.db</a> การทำงานมีรายละเอียดดังนี้</h4>
+                            <p>(A) ให้อ่านข้อมูลจาก database มา 1 รายการ แล้วแสดงในฟอร์ม <br>
+                            (B) เมื่อผู้ใช้คลิกปุ่ม Save Data ให้นำข้อมูลในฟอร์มไปจัดเก็บ (session หรือ coookie) และลบข้อมูลในฟอร์มออก<br>
+                            (C) เมื่อผู้ใช้คลิกปุ่ม Show Data ให้นำข้อมูลที่เก็บไว้ (จาก session หรือ coookie) มาแสดงในฟอร์ม<br>
+                            (D) เมื่อผู้ใช้คลิกปุ่ม Clear ให้ลบข้อมูลที่เก็บไว้ทั้งหมด (จาก session หรือ coookie) และลบข้อมูลในฟอร์มออก<br>
+                            โดยใช้วิธีจัดเก็บข้อมูลดังนี้</p>
+                            <h4>1. [lab12/1] ให้จัดการข้อมูลด้วยการใช้ session</h4>
+                            <h4>2. [lab12/2] ให้จัดการข้อมูลด้วยการใช้ cookie</h4>
+                            <img width="50%" src="./Lab 13 _ Sessions &amp; Cookies Management_files/hw13-emp.png"><br>
+
+                    </div>
+                </div>                
+                <br>  
+
+            </div>
+        </div>
+        <p></p>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <ol type="1">
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                        <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                        <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_htmldom.asp">JavaScript HTML DOM</a></li>
+                        <li><a target="_blank" href="https://www.javascripttutorial.net/javascript-dom/">JavaScript DOM</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_json_intro.asp">JSON - Introduction</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_responsive.asp">HTML Responsive Web Design</a></li>
+                        <li><a target="_blank" href="https://nodejs.org/api/sqlite.html">Node.js v22.8.0 documentation</a></li>
+                        <li><a target="_blank" href="https://www.sqlitetutorial.net/sqlite-nodejs/">SQLite Node.js</a></li>
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <footer>
+            <div class="row">
+                <div class="col-md-*">
+                    <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                </div>
+            </div>
+        </footer>
+
+
+
+</div></body></html>

@@ -1,0 +1,173 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab2/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 2 _ Client-side Development with HTML and CSS_files/bootstrap.min.css">
+    <script src="./Lab 2 _ Client-side Development with HTML and CSS_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 2 _ Client-side Development with HTML and CSS_files/pagestyles.css">
+
+    
+
+    <title>Lab 2 : Client-side Development with HTML and CSS</title>
+
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : HTML และ CSS </h2>
+    </div>
+    <article>
+        <!--------------- SECTION 2 -------------------------->
+
+        <div class="container">
+            <h1>การฝึกปฎิบัติ -- Front-end Development with HTML และ CSS</h1>
+            <hr>
+            <div class="panel-group">
+                <div class="panel panel-default">
+
+                    <!---- part  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">1. การสร้างเอกสารด้วย HTML</h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+                            <li>สร้างไฟล์ชื่อ index.html ให้มีโครงสร้างไฟล์ตามตัวอย่าง</li>
+                            <p class="code"> <code><span style="color: #000000">
+&lt;!DOCTYPE&nbsp;html&gt;
+<br>&lt;html&nbsp;lang="en"&gt;
+<br>&lt;head&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset="UTF-8"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;name="viewport"&nbsp;content="width=device-width,&nbsp;initial-scale=1.0"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Fundamental&nbsp;Web&nbsp;Programming&nbsp;Lab.&lt;/title&gt;
+<br>&lt;/head&gt;
+<br>&lt;body&gt;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Fundamental&nbsp;Web&nbsp;Programming&lt;/p&gt;
+<br>&lt;/body&gt;
+<br>&lt;/html&gt;</span>
+</code> </p>
+                            <li>การกำหนด external style sheet ให้กับไฟล์ index.html ด้วยไฟล์ .css ที่สร้างขึ้น</li>
+                            <p class="code"> <code><span style="color: #000000">
+&lt;link&nbsp;href="styles.css"&nbsp;rel="stylesheet"&gt;
+<br>
+<br>หรือ
+<br>
+<br>&lt;style&gt;
+<br>&nbsp;&nbsp;//&nbsp;Your&nbsp;CSS&nbsp;Rules
+<br>
+<br>&lt;/style&gt;</span>
+</code> </p>
+                            <li>ข้อมูลสำหรับใช้งานและตัวอย่างในการสร้าง Webpage จะอยู่ในไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab2/moo-deng.txt">moo-deng.txt</a> รูปภาพ <a href="http://webdev.it.kmitl.ac.th/lab/lab2/images/Moo-Deng-hippo.jpg">Moo-Deng-hippo.jpg</a> และตัวอย่าง Layout อยู่ในไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab2/files/moo-deng-web.pdf">Web Layout</a></li>
+                            <li>แบบฝึกหัดจะสร้าง Webpage ด้วย HTML</li>
+
+                        </ol>
+                    </div>
+
+                    <!---- part  1 --->
+                    <div class="panel-heading">
+                        <h4 class="panel-title">2.การใช้ CSS</h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+
+                            <li>การสร้างไฟล์และใช้งาน CSS</li>
+                            <li>การกำหนด CSS rules</li>
+                            <li>การสร้าง selector ประเภทต่างๆ element, id, class และการทำ declaration</li>
+                            <p class="code"> <code><span style="color: #000000">
+/*&nbsp;สร้าง&nbsp;rule&nbsp;ของ&nbsp;CSS&nbsp;
+<br>body&nbsp;ul&nbsp;li&nbsp;table&nbsp;&nbsp;
+<br>*/
+<br></span>
+</code> </p>
+                            <li>ทดสอบการทำงาน</li>
+                        </ol>
+                    </div>
+
+                    <!---- section 3 --->
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">3. การใช้งาน Web Font</h4>
+                            <p>ดาวน์โหลด font ตัวอย่าง 
+                                <a href="http://webdev.it.kmitl.ac.th/lab/lab2/fonts/ChakraPetch-Regular.ttf">ChakraPetch</a>
+                                <a href="http://webdev.it.kmitl.ac.th/lab/lab2/fonts/Mali-Regular.ttf">Mali</a>
+                            </p>
+                        </div>
+                        <div class="panel-heading">
+                            <p class="code"> <code><span style="color: #000000">
+&lt;style&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@font-face&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-family:&nbsp;myWebFont;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;font-style:&nbsp;NORMAL_OR_ITALIC;&nbsp;*/
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;font-weight:&nbsp;NUMERIC_WEIGHT_VALUE;&nbsp;*/
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src:&nbsp;url(fonts/Mali-Regular.ttf);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-family:&nbsp;myWebFont;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-size:&nbsp;20px;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&lt;/style&gt;</span>
+</code> </p>
+                        </div>
+                    </div>
+
+                    <!---- section  --->
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">4. การใช้งานฟอนต์ภาษาไทย ด้วย Google Fonts</h4>
+                        </div>
+                        <div class="panel-heading">
+                            <ol type="a">
+                                <li>สร้างไฟล์ HTML</li>
+                                <li>เปิดเว็ปต์ไซต์ <a href="https://fonts.google.com/">https://fonts.google.com</a></li>
+                                <img width="500px" src="./Lab 2 _ Client-side Development with HTML and CSS_files/fonts-google.PNG">
+                                <li>สร้างไฟล์ CSS และการใช้งานภาษาไทย</li>
+                                <img width="600px" src="./Lab 2 _ Client-side Development with HTML and CSS_files/fonts-google-css.JPG">
+                            </ol>
+                        </div>
+                    </div>
+
+                </div>
+                <h1>แบบฝึกหัด</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <ol type="1">
+                                <!-- <li>[/lab2/1] ให้ใช้ข้อมูลที่กำหนดให้ สร้างเว็บผลงานบุคคล ให้ได้ผลลัพธ์คล้ายกับภาพที่กำหนด นักศึกษาสามารถปรับปรุงหรือดัดแปลงเองได้ <a href="files/norman.txt">ข้อมูล</a> <a href="files/norman.jpg">ภาพประกอบ</a> <a id="myLink" href="#" onclick="toggleImage();return false;">แสดงภาพตัวอย่าง</a></li>
+                                <div id="imageDIV">
+                                    <img id="loadingImage" width="90%" src="images/Norman-Borlaug.png">
+                                </div> -->
+                                <li>[/lab2/1] ให้สร้างเว็บที่แสดงภาพอาหารหรือสัตว์เลี้ยงให้คล้ายภาพตัวอย่าง โดยใช้ HTML และ CSS</li>
+                                <img width="800px" src="./Lab 2 _ Client-side Development with HTML and CSS_files/lab2hw-foodgrid.png">
+
+                                <li>[/lab2/2] จากข้อมูลที่กำหนด ให้ใช้ HTML และ CSS ออกแบบให้เป็นกราฟแท่งแนวนอน (bar chart) เพื่อแสดงจำนวนคะแนนของทั้ง 5 คนนี้ ให้แสดงตารางคะแนน นักศึกษาสามารถปรับตัวเลขคะแนนและสีเองได้</li>
+                                <img width="700px" src="./Lab 2 _ Client-side Development with HTML and CSS_files/student-scores.png">
+                                <li>[/lab2/3] ให้นักศึกษาสร้างปฏิทินเดือนใดก็ได้ ในปี 2567 ให้มีชื่อเดือน โดยวันที่ไม่ใช่ของเดือนนั้นให้เป็นสีที่แตกต่างจากวันปกติ <strong>ข้อกำหนด</strong> : ปฏิทินต้องอยู่ตรงกลางจอเท่านั้น</li>
+                                <img width="600px" src="./Lab 2 _ Client-side Development with HTML and CSS_files/calendar-march-2024.png">
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <footer>
+                    <div class="row">
+                        <div class="col-md-*">
+                            <p>Copyright © 2025 School of Information Technology, King Mongkut's Institute of Technology Ladkrabang</p>
+                        </div>
+                    </div>
+                </footer>
+    </div></div></article>
+
+
+
+
+</body></html>

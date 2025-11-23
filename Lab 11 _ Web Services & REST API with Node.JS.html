@@ -1,0 +1,292 @@
+
+<!-- saved from url=(0039)http://webdev.it.kmitl.ac.th/lab/lab11/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/bootstrap.min.css">
+    <script src="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/pagestyles.css">
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+    <title>Lab 11 : Web Services &amp; REST API with Node.JS</title>
+
+</head>
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : Web Services &amp; REST API with Node.JS</h2>
+    </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. การใช้งานเครื่องมือเสริม และการตั้งค่า SQLite กับ Node.JS สำหรับห้องปฏิบัติการ</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">                    
+                        <li>ให้ดาวน์โหลด <a href="http://webdev.it.kmitl.ac.th/lab/lab11/files/DB.Browser.for.SQLite-v3.13.0-win64.zip">DB Browser for SQLite</a> หรือ <a href="http://webdev.it.kmitl.ac.th/lab/lab11/files/SQLiteStudio-3.4.4-windows-x64-installer.exe">SQLite Studio</a></li>
+                        <li>ดาวน์โหลดไฟล์ SQL สำหรับสร้าง table และ เพิ่มข้อมูลได้ที่นี่ <a href="http://webdev.it.kmitl.ac.th/lab/lab11/files/employees.sql">employees.sql</a></li>
+                        <li>ดาวน์โหลดไฟล์ REST Client สำหรับ Visual Studio Code เพื่อทดสอบ HTTP Request Methods ได้ที่นี่ <a href="http://webdev.it.kmitl.ac.th/lab/lab11/files/humao.rest-client-0.25.1.vsix">REST-client</a></li>
+                        <li>การติดตั้ง package สำหรับใช้ Express EJS และ SQLite ร่วมกับ Node.js</li>
+                        <p class="cmd">
+                            <code><span style="color: #000000">
+npm&nbsp;init&nbsp;-y
+<br>npm&nbsp;install&nbsp;express&nbsp;ejs&nbsp;sqlite3</span>
+</code>                        </p>
+
+                    </ol>
+                </div>
+
+                <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">2. การสร้าง REST API โดยใช้ฐานข้อมูล SQLite ด้วย SQL ที่กำหนดให้ และสร้าง Node.JS application กำหนดสถาปัตยกรรมดังนี้ </h4>
+                </div>
+                <div class="panel-heading">
+                <img width="70%" src="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/lab12-architecture.png">
+                    <ol type="a">
+                        <li>สร้างไฟล์ index.js สำหรับการเชื่อมต่อกับฐานข้อมูล SQLite</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+const&nbsp;express&nbsp;=&nbsp;require("express");
+<br>const&nbsp;path&nbsp;=&nbsp;require("path");
+<br>const&nbsp;port&nbsp;=&nbsp;3000;
+<br>const&nbsp;sqlite3&nbsp;=&nbsp;require('sqlite3').verbose();
+<br>
+<br>//&nbsp;Creating&nbsp;the&nbsp;Express&nbsp;server
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>
+<br>//&nbsp;Connect&nbsp;to&nbsp;SQLite&nbsp;database
+<br>let&nbsp;db&nbsp;=&nbsp;new&nbsp;sqlite3.Database('your-db-filename.db',&nbsp;(err)&nbsp;=&gt;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error(err.message);
+<br>&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;console.log('Connected&nbsp;to&nbsp;the&nbsp;SQlite&nbsp;database.');
+<br>});
+<br>
+<br>
+<br>//&nbsp;static&nbsp;resourse&nbsp;&amp;&nbsp;templating&nbsp;engine
+<br>app.use(express.static('public'));
+<br>//&nbsp;Set&nbsp;EJS&nbsp;as&nbsp;templating&nbsp;engine
+<br>app.set('view&nbsp;engine',&nbsp;'ejs');
+<br>
+<br>app.use(express.json())
+<br>app.use(express.urlencoded({&nbsp;extended:&nbsp;true&nbsp;}))
+<br>
+<br>app.get("/",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;res.send("Hello!&nbsp;REST&nbsp;API");
+<br>});
+<br>
+<br>
+<br>app.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;console.log(`Starting&nbsp;node.js&nbsp;at&nbsp;port&nbsp;${port}`);
+<br>});</span>
+</code>                        </p>
+                        
+                        <!-- GET /employees ขอข้อมูล employees ทั้งหมด
+                        GET /employees/:id ขอข้อมูลเฉพาะ employee id ที่ส่งเข้ามา
+                        POST /employees เพิ่ม employee
+                        PUT /employees/:id แก้ไขข้อมูลเฉพาะ employee id ที่ส่งเข้ามา
+                        DELETE /employees/:id ลบข้อมูลเฉพาะ employee id ที่ส่งเข้ามา 
+                        -->
+
+                        <li>สร้าง path เพื่อใช้งานข้อมูลผ่าน HTTP Method GET ทั้งหมด /employees</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get('/employees',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;query&nbsp;=&nbsp;'SELECT&nbsp;*&nbsp;FROM&nbsp;...&nbsp;';
+<br>&nbsp;&nbsp;&nbsp;&nbsp;db.all(query,&nbsp;(err,&nbsp;rows)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(rows);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send(JSON.stringify(rows));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});
+<br></span>
+</code>                        </p>
+
+                        <li>สร้าง path เพื่อใช้งานข้อมูลผ่าน HTTP Method GET เฉพาะ parameter ที่ระบุ /employees/:id</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get('/employees/:id',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;req.params.id
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;query&nbsp;=&nbsp;`SELECT&nbsp;....&nbsp;WHERE&nbsp;EmployeeID='';&nbsp;`;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;db.all(query,&nbsp;(err,&nbsp;rows)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(rows);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send(JSON.stringify(rows));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});</span>
+</code>                        </p>
+
+                        <li>สร้าง path เพื่อใช้งานข้อมูลผ่าน HTTP Method POST ทั้งหมด /employees</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.post('/employees',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;process&nbsp;nothing&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.send(`Add&nbsp;new&nbsp;employee&nbsp;...&nbsp;completed.`)
+<br>});</span>
+</code>                        </p>
+                        <li>สร้าง path เพื่อใช้งานข้อมูลผ่าน HTTP Method PUT เฉพาะ parameter ที่ระบุ /employees/:id</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.put('/employees/:id',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;req.params.id
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.send(`Update&nbsp;employee&nbsp;id&nbsp;:&nbsp;${req.params.id}&nbsp;completed.`)
+<br>});</span>
+</code>                        </p>
+                        <li>สร้าง path เพื่อใช้งานข้อมูลผ่าน HTTP Method DELETE เฉพาะ parameter ที่ระบุ /employees/:id</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.delete('/employees/:id',&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;req.params.id&nbsp;--&gt;&nbsp;processes&nbsp;--&gt;&nbsp;respond&nbsp;&nbsp;res.*
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;query&nbsp;=&nbsp;`DELETE&nbsp;....&nbsp;WHERE&nbsp;EmployeeID='';&nbsp;`;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;db.run(query,&nbsp;function&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error(err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(`a&nbsp;row&nbsp;deleted.`);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send(`Delete&nbsp;employee&nbsp;...&nbsp;completed.`)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});</span>
+</code>                        </p>          
+                    </ol>
+                </div>
+
+                <!---- section  3 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. การใช้งาน REST API จาก Web Services บน Website อื่น</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                    <li>สร้างไฟล์ show.ejs ไว้ใน views</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+//views/show.ejs
+<br>
+<br>&lt;body&gt;
+<br>&lt;%&nbsp;data.forEach((item)=&gt;{&nbsp;%&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;%=item.id%&gt;&nbsp;&lt;%=item.name%&gt;
+<br>
+<br>&lt;%&nbsp;});&nbsp;%&gt;&nbsp;&nbsp;&nbsp;
+<br>&lt;/body&gt;</span>
+</code>                        </p>
+
+                        <li>สร้าง path เพื่อแสดงข้อมูล จาก REST API จาก Web Services อื่น </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get("/show",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;endpoint&nbsp;=&nbsp;'http://10.0.15.21:8000/employees';&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;fetch(endpoint)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(response&nbsp;=&gt;&nbsp;response.json())
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(empl&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(empl);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.render('show',&nbsp;{&nbsp;data:&nbsp;empl&nbsp;});&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.catch(error&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(error);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});</span>
+</code>                        </p>
+                        ตัว่อย่าง REST API ให้ข้อมูลอากาศ     
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get("/weather",&nbsp;(req,&nbsp;res)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;city=ชื่อเมือง&nbsp;country=ตัวย่อประเทศ&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;endpoint&nbsp;=&nbsp;'http://10.0.15.21:8000/weather/bangkok/th';&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;fetch(endpoint)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(response&nbsp;=&gt;&nbsp;response.json())
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(airq&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(airq);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;})
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.catch(error&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(error);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>});</span>
+</code>                        </p>
+
+                    </ol>
+                </div>
+
+            </div>
+            <br>
+            <div class="container">
+                <h1>แบบฝึกหัด</h1> 
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">1. [/lab11/1] ให้อ่านข้อมูลจาก REST API ที่กำหนดให้ เพื่ออ่านข้อมูลของประเทศต่างๆ แล้วนำข้อมูลรายละเอียดของประเทศเหล่านั้นมาแสดง ข้อมูลได้แก่ name capital population region latlng borders flag ดังภาพตัวอย่าง กำหนด resource อยู่ที่ http://10.0.15.21:8000/countries</h4>                          
+                            <p>นักศึกษาสามารถออกแบบการแสดงผลเองได้</p>
+                            <img width="80%" src="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/lab12-hw-2-countries.png">
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">2. [/lab11/2] ให้เขียนโปรแกรมเว็บด้วย Node.JS เพื่อแสดงแสดงและบันทึกข้อมูลงานที่ต้องทำ(Todo) และให้มีปุ่มเพื่อให้ผู้ใช้เลือกเพื่อเพิ่มข้อมูล Todo ผ่าน REST API ไปยัง ฐานข้อมูล บน Web Service ได้</h4>                          
+                            <p>- ให้มีฟอร์มสำหรับรับข้อมูลงานจากผู้ใช้</p>
+                            <p>- ข้อมูลประกอบด้วย ID Title Description Deadline Status</p>
+                            <p>- ให้ใช้ SQLite เป็นฐานข้อมูล</p>
+                            <p>- ให้เลือกใช้ HTTP methods ใดก็ได้ตามความเหมาะสม</p>
+                            <p>- ให้มีการใช้งาน REST API อย่างน้อย 1 จุด **</p>
+                            <img width="50%" src="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/lab12-hw-1-todo-1.png">
+                            <img width="40%" src="./Lab 11 _ Web Services &amp; REST API with Node.JS_files/lab12-hw-1-todo-2.png">
+                        </div>
+                    </div>
+                </div>
+                <br>         
+           
+
+            </div>
+        </div>
+        <p></p>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <ol type="1">
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                        <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                        <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_htmldom.asp">JavaScript HTML DOM</a></li>
+                        <li><a target="_blank" href="https://www.javascripttutorial.net/javascript-dom/">JavaScript DOM</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_json_intro.asp">JSON - Introduction</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_responsive.asp">HTML Responsive Web Design</a></li>
+                        <li><a target="_blank" href="https://nodejs.org/api/sqlite.html">Node.js v22.8.0 documentation</a></li>
+                        <li><a target="_blank" href="https://www.sqlitetutorial.net/sqlite-nodejs/">SQLite Node.js</a></li>
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <footer>
+            <div class="row">
+                <div class="col-md-*">
+                    <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                </div>
+            </div>
+        </footer>
+
+
+
+</div></body></html>

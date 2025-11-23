@@ -1,0 +1,241 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab8/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 8 _ Web Database Concepts and Management_files/bootstrap.min.css">
+    <script src="./Lab 8 _ Web Database Concepts and Management_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 8 _ Web Database Concepts and Management_files/pagestyles.css">
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+    <title>Lab 8 : Web Database Concepts and Management</title>
+
+</head>
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : Web Database Concepts and Management</h2>
+    </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. การสร้างฐานข้อมูลและ table ด้วย MySQL และ PHPMyAdmin</h4>
+                </div>
+                <div class="panel-heading">
+                    <p>นักศึกษาสามารถใช้งาน MySQL ได้ที่ web server ของรายวิชา</p>
+                    <ol type="a">
+                        <!-- <li>บนเครื่องในห้องปฏิบัติการ ให้เปิด XAMPP Control Panel กด start ที่ Apache และ MySQL</li>
+                        <img style="Max-Width:600px" src="images/1-start-mysql.png">
+                         -->
+                        <li>บน web server ใช้งาน MySQL ผ่าน PHPMyAdmin โดยใช้ลิงก์ <a target="_blank" href="http://10.0.15.21/phpmyadmin/">http://10.0.15.21/phpmyadmin/</a></li>
+
+                        <p class="code">
+                            <code><span style="color: #000000">
+เปิด&nbsp;web&nbsp;browser&nbsp;
+<br>
+<br>http://10.0.15.21/phpmyadmin/
+<br>Username&nbsp;:&nbsp;sรหัสนักศึกษา&nbsp;เช่น&nbsp;s66070000
+<br>Password&nbsp;:&nbsp;ตามที่กำหนดให้
+<br>Database&nbsp;:&nbsp;dรหัสนักศึกษา&nbsp;เช่น&nbsp;d66070000
+<br></span>
+</code>                        </p>
+                        <img style="Max-Width:500px" src="./Lab 8 _ Web Database Concepts and Management_files/1-login.png">
+                        <li>หลังจาก log-in แล้วจะเห็น user interface ดังนี้</li>
+
+                        <img style="Max-Width:900px" src="./Lab 8 _ Web Database Concepts and Management_files/1-phpmyadmin-home.png">
+
+                    </ol>
+                </div>
+
+                <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">2. การสร้างฐานข้อมูล และ Table ใน MySQL ด้วยคำสั่ง SQL พื้นฐาน SELECT, INSERT INTO, DELETE, UPDATE เบื้องต้น</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>การสร้าง table ให้ใช้ข้อมูลนี้ในการสร้าง Table: instructor และ teaches</li>
+                        <img style="Max-Width:45%" src="./Lab 8 _ Web Database Concepts and Management_files/2-table-instructor.png">
+                        <img style="Max-Width:45%" src="./Lab 8 _ Web Database Concepts and Management_files/teaches.png">
+                    
+                        <p class="code">
+                            <code><span style="color: #000000">
+CREATE&nbsp;TABLE&nbsp;instructor&nbsp;(
+<br>&nbsp;&nbsp;ID&nbsp;varchar(10)&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;name&nbsp;varchar(15)&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;dept_name&nbsp;varchar(20)&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;salary&nbsp;float&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(ID)
+<br>);
+<br>
+<br>สร้าง&nbsp;table&nbsp;teaches&nbsp;ตามโครงสร้างและข้อมูลที่กำหนดให้
+<br>กำหนด&nbsp;ID&nbsp;ให้เป็น&nbsp;PRIMARY&nbsp;KEY
+<br></span>
+</code>                        </p>
+                        <li>การเพิ่มข้อมูลเข้าไปใน Table ด้วย INSERT INTO</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+INSERT&nbsp;INTO&nbsp;instructor&nbsp;(ID,&nbsp;name,&nbsp;dept_name,&nbsp;salary)&nbsp;
+<br>VALUES&nbsp;('76766',&nbsp;'Crick',&nbsp;'Biology',&nbsp;72000);
+<br>
+<br>เพิ่มข้อมูลที่เหลือเข้าใน&nbsp;table&nbsp;instructor&nbsp;และ&nbsp;table&nbsp;teaches&nbsp;
+<br>ให้ครบทุกรายการ
+<br></span>
+</code>                        </p>
+
+                        <li>การ SELECT ข้อมูลจาก Table ในฐานข้อมูล SQLite</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+---&nbsp;1&nbsp;---
+<br>SELECT&nbsp;instructor.name&nbsp;
+<br>FROM&nbsp;instructor
+<br>WHERE&nbsp;instructor.dept_name&nbsp;=&nbsp;'History';
+<br>---&nbsp;2&nbsp;---
+<br>SELECT&nbsp;instructor.ID,&nbsp;instructor.name
+<br>FROM&nbsp;instructor&nbsp;
+<br>WHERE&nbsp;instructor.salary&nbsp;&gt;&nbsp;80000;</span>
+</code>                        </p>
+
+                        <li>การลบข้อมูลใน Table ด้วย DELETE </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+--&nbsp;1&nbsp;--&nbsp;
+<br>DELETE&nbsp;from&nbsp;instructor
+<br>WHERE&nbsp;dept_name&nbsp;=&nbsp;'Finance';
+<br>
+<br>--&nbsp;2&nbsp;--
+<br>DELETE&nbsp;from&nbsp;instructor
+<br>WHERE&nbsp;salary&nbsp;between&nbsp;60000&nbsp;AND&nbsp;80000;</span>
+</code>                        </p>
+
+                        <li>การแก้ไขข้อมูลใน Table ด้วย UPDATE </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+--&nbsp;1&nbsp;--&nbsp;
+<br>UPDATE&nbsp;instructor
+<br>SET&nbsp;salary&nbsp;=&nbsp;salary&nbsp;*&nbsp;1.05;
+<br>
+<br>--&nbsp;2&nbsp;--&nbsp;
+<br>UPDATE&nbsp;instructor
+<br>SET&nbsp;salary&nbsp;=&nbsp;salary&nbsp;*&nbsp;1.05
+<br>WHERE&nbsp;salary&nbsp;&lt;&nbsp;70000;</span>
+</code>                        </p>
+                        <li>การเลือกข้อมูลที่เชื่อมโยงกันจากหลาย table ใน Table ด้วย INNNER JOIN </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+-----&nbsp;รูปแบบ&nbsp;------
+<br>SELECT&nbsp;column_name(s)
+<br>FROM&nbsp;table1
+<br>INNER&nbsp;JOIN&nbsp;table2
+<br>ON&nbsp;table1.column_name&nbsp;=&nbsp;table2.column_name;
+<br>
+<br>ให้แสดงข้อมูล&nbsp;จาก&nbsp;table&nbsp;instructor&nbsp;และ&nbsp;table&nbsp;teaches
+<br>ดังนี้&nbsp;ID&nbsp;name&nbsp;dept_name&nbsp;course_id&nbsp;semester&nbsp;year</span>
+</code>                        </p>
+                    </ol>
+                </div>
+
+            </div>
+            <br>
+            <div class="container">
+                <h1>แบบฝึกหัด</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">1. [/lab8/1] จากฐานข้อมูลที่กำหนดตามภาพใน Schema Diagram ให้สร้าง table ตามข้อมูลที่กำหนดให้ และให้ใส่ข้อมูลทุก table ทุกรายการ หากซ้ำกันให้เลือก 1 รายการ *สามารถแบ่งทำกับเพื่อนได้*</h4>
+                            <img style="Max-Width:90%" src="./Lab 8 _ Web Database Concepts and Management_files/UDB-schema-diagram.png"><br>
+                            <p><b>รายชื่อ table ในฐานข้อมูล</b> ให้กำหนด primary key ตามที่ระบุไว้ และกำหนดประเภทของข้อมูลแต่ละชนิดเองตามความเหมาะสม โดยดูจากข้อมูลที่กำหนดให้
+                            </p><ul>
+                                <li>classroom(<u>building</u>, room_number, capacity)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/classroom.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>department(<u>dept_name</u>, building, budget)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/department.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>course(<u>course_id</u>, title, dept_name, credits)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/course.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li style="color:red;">instructor(<u>ID</u>, name, dept_name, salary)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/instructor.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>section(<u>course_id</u>, sec_id, semester, year, building, room_number, time_slot_id)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/section.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li style="color:red;">teaches(<u>ID</u>, course_id, sec_id, semester, year)&nbsp;&nbsp;<a href="./Lab 8 _ Web Database Concepts and Management_files/teaches.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>student(<u>ID</u>, name, dept_name, tot_cred)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/student.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>takes(<u>ID</u>, course_id, sec_id, semester, year, grade)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/takes.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>advisor(<u>s_ID</u>, i_ID)&nbsp;&nbsp;<a href="http://webdev.it.kmitl.ac.th/lab/lab8/images/advisor.png" target="__blank">แสดงข้อมูล</a></li>
+                                <!-- <li>time_slot(<u>time_slot_id</u>, day, start_time, end_time)&nbsp;&nbsp;<a href="images/time_slot.png" target="__blank">แสดงข้อมูล</a></li>
+                                <li>prereq(<u>course_id</u>, prereq_id)&nbsp;&nbsp;<a href="images/prereq.png" target="__blank">แสดงข้อมูล</a></li> -->
+                            </ul>
+                            <p></p>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">2. [/lab8/2] ให้สร้าง table ไว้ในฐานข้อมูลของนักศึกษา ข้อมูลที่กำหนดประกอบด้วย table artists และ table songs มีโครงสร้างดังนี้</h4>
+                            <p>
+                            <b>TABLE artists</b> <br>
+                            `<u>artist_id</u>` bigint NOT NULL<br>
+                            `artist_name` text NOT NULL<br>
+                            `createAt` datetime <br>
+                            </p> 
+                            <p></p>
+                            <p>
+                            <b>TABLE songs</b> <br>
+                            `<u>song_id</u>` bigint NOT NULL<br>
+                            `song_name` text NOT NULL<br>
+                            `song_release_date` datetime NOT NULL<br>
+                            `song_type` varchar(20) NOT NULL<br>
+                            `artist` bigint NOT NULL<br>
+                            `createAt` int NOT NULL<br>
+                            `updateAt` int NOT NULL<br>
+                            `deleteAt` int DEFAULT NULL<br>
+                            </p>                 
+                            <p>ข้อมูลดาวโหลดจากไฟล์ <a href="http://webdev.it.kmitl.ac.th/lab/lab8/fwp-lab-8-artists-songs-data.sql">fwp-lab-8-data.sql</a>                            
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <p></p>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <ol type="1">
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                        <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                        <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_htmldom.asp">JavaScript HTML DOM</a></li>
+                        <li><a target="_blank" href="https://www.javascripttutorial.net/javascript-dom/">JavaScript DOM</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_json_intro.asp">JSON - Introduction</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_responsive.asp">HTML Responsive Web Design</a></li>
+                        <!-- <li><a target="_blank" href="http://www.w3schools.com/php/">PHP Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.php.net/manual/en/tutorial.php">PHP : A simple tutorial</a></li> -->
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <footer>
+            <div class="row">
+                <div class="col-md-*">
+                    <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                </div>
+            </div>
+        </footer>
+
+
+
+</div></body></html>

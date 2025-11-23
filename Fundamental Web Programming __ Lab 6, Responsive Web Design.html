@@ -1,0 +1,307 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab6/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/bootstrap.min.css">
+    <script src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/pagestyles.css">
+    <style>
+        /* #imageDIV {
+            display: none;
+        }  */
+        /* * {
+            font-family: myFontPrompt;
+        } */
+
+        article {
+            padding-top: 20px;
+        }
+    </style>
+
+    <title>Fundamental Web Programming :: Lab 6, Responsive Web Design</title>
+    
+</head>
+
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : Responsive Web Design</h2>
+    </div>
+
+    <div class="container">
+
+    <div class="panel-group">
+            <div class="panel panel-default">   
+            <!---            
+            <h4>ไฟล์เอกสารสรุปย่อ(Cheat sheet) ที่มีให้ในการสอบกลางภาค</h4>
+            <div class="panel-heading">
+                    <ol type="1">
+                    <li><a target="_blank" href="midterm/html-cheat-sheet.pdf">HTML</a></li>
+                    <li><a target="_blank" href="midterm/css-cheat-sheet.pdf">CSS</a></li>
+                    <li><a target="_blank" href="midterm/js-cheat-sheet.pdf">JavaScript</a></li>
+                    <li><a target="_blank" href="midterm/Bootstrap-4-Cheatsheet_v1.pdf">Bootstrap 4</a></li>
+                    
+                </ol>
+            </div>
+            </div> -->
+
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. ตัวอย่างการทำ Responsive Image</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>การกำหนด Viewport</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;meta&nbsp;name="viewport"&nbsp;content="width=device-width,&nbsp;initial-scale=1.0"&gt;
+<br></span>
+</code>                        </p>
+                        <li>Flexible media &amp; images ด้วยการ resize ภาพตามขนาด Viewport <a href="http://10.0.15.21/lab/lab6/img/blue-and-sky.jpg">(ภาพประกอบ)</a></li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;h2&gt;Responsive&nbsp;Image&lt;/h2&gt;
+<br>&lt;img&nbsp;src="http://10.0.15.21/lab/lab6/img/blue-and-sky.jpg"&nbsp;style="width:100%;"&gt;</span>
+</code>                        </p>
+                        <li>การ resize ภาพแบบจำกัดขนาด</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;p&gt;"max-width:100%"&nbsp;prevents&nbsp;the&nbsp;image&nbsp;from&nbsp;getting&nbsp;bigger&nbsp;than&nbsp;its&nbsp;original&nbsp;size.&lt;/p&gt;
+<br>&lt;img&nbsp;src="http://10.0.15.21/lab/lab6/img/blue-and-sky.jpg"&nbsp;style="max-width:100%;height:auto;"&gt;</span>
+</code>                        </p>
+                    </ol>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">2. ตัวอย่างการทำ Media Queries</h4>
+                    </div>
+                    <div class="panel-heading">
+                        <ol type="a">
+                            <li>กำหนดโครงสร้างเอกสาร</li>
+                            <p class="code">
+                                <code><span style="color: #000000">
+&lt;h2&gt;Media&nbsp;Queries&lt;/h2&gt;
+<br>&lt;p&gt;Resize&nbsp;the&nbsp;browser&nbsp;window.&lt;/p&gt;
+<br>&lt;p&gt;Make&nbsp;sure&nbsp;you&nbsp;reach&nbsp;the&nbsp;breakpoint&nbsp;at&nbsp;500px&nbsp;when&nbsp;resizing&nbsp;this&nbsp;frame.&lt;/p&gt;
+<br>&lt;div&nbsp;class="left"&gt;
+<br>&nbsp;&nbsp;&lt;p&gt;Left&nbsp;Menu&lt;/p&gt;
+<br>&lt;/div&gt;
+<br>&lt;div&nbsp;class="main"&gt;
+<br>&nbsp;&nbsp;&lt;p&gt;Main&nbsp;Content&lt;/p&gt;
+<br>&lt;/div&gt;
+<br>&lt;div&nbsp;class="right"&gt;
+<br>&nbsp;&nbsp;&lt;p&gt;Right&nbsp;Content&lt;/p&gt;
+<br>&lt;/div&gt;
+<br></span>
+</code>                            </p>
+                            <li>การกำหนด breakpoint</li>
+                            <p class="code">
+                                <code><span style="color: #000000">
+&lt;style&gt;
+<br>*&nbsp;{
+<br>&nbsp;&nbsp;box-sizing:border-box;
+<br>}
+<br>.left&nbsp;{
+<br>&nbsp;&nbsp;background-color:#2196F3;
+<br>&nbsp;&nbsp;padding:20px;
+<br>&nbsp;&nbsp;float:left;
+<br>&nbsp;&nbsp;width:20%;&nbsp;
+<br>}
+<br>.main&nbsp;{
+<br>&nbsp;&nbsp;background-color:#f1f1f1;
+<br>&nbsp;&nbsp;padding:20px;
+<br>&nbsp;&nbsp;float:left;
+<br>&nbsp;&nbsp;width:60%;&nbsp;
+<br>}
+<br>.right&nbsp;{
+<br>&nbsp;&nbsp;background-color:#4CAF50;
+<br>&nbsp;&nbsp;padding:20px;
+<br>&nbsp;&nbsp;float:left;
+<br>&nbsp;&nbsp;width:20%;&nbsp;
+<br>}
+<br>@media&nbsp;screen&nbsp;and&nbsp;(max-width:500px)&nbsp;{
+<br>&nbsp;&nbsp;.left,&nbsp;.main,&nbsp;.right&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;width:100%;&nbsp;
+<br>&nbsp;&nbsp;}
+<br>}
+<br>&lt;/style&gt;
+<br></span>
+</code>                            </p>
+                          
+                        </ol>
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. ตัวอย่างการทำ Liquid layout โดยใช้ Boostrap ดูตัวอย่างเพิ่มเติมได้ที่ <a target="_blank" href="https://getbootstrap.com/docs/4.0/layout/grid/">Bootstrap Grid system</a> </h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>Bootstrap CDN</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;link&nbsp;rel="stylesheet"&nbsp;href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"&gt;
+<br>&lt;script&nbsp;src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"&gt;&lt;/script&gt;
+<br></span>
+</code>                        </p>
+                        <li>การกำหนด style ให้กับ column</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;style&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-size:&nbsp;30px;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;div&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;height:&nbsp;100px;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.c1&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background-color:&nbsp;#1abc9c;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.c2&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background-color:&nbsp;#2ecc71;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.c3&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background-color:&nbsp;#3498db;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.c4&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;background-color:&nbsp;#e08692;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&lt;/style&gt;</span>
+</code>                        </p>
+                        <li>ตัวอย่างการทำ Liquid layout แบบ 2 และ 4 columns</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;body&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="container"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Welcome&lt;/h1&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!----&nbsp;Step&nbsp;1:&nbsp;2&nbsp;columns&nbsp;-----&gt;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="container"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="row&nbsp;text-center"&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;2&nbsp;columns:&nbsp;50%&nbsp;width&nbsp;on&nbsp;all&nbsp;screens,&nbsp;col-md-6&nbsp;for&nbsp;screens&nbsp;less&nbsp;than
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;strong&gt;768px&lt;/strong&gt;&nbsp;wide
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="container-fluid"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="row"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-md-6&nbsp;c2"&gt;1&nbsp;of&nbsp;2&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-md-6&nbsp;c4"&gt;2&nbsp;of&nbsp;2&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!----&nbsp;Step&nbsp;2:&nbsp;4&nbsp;columns&nbsp;-----&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="container"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="row&nbsp;text-center"&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;2&nbsp;columns:&nbsp;50%&nbsp;width&nbsp;on&nbsp;all&nbsp;screens,&nbsp;col-md-6&nbsp;for&nbsp;screens&nbsp;less&nbsp;than
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;strong&gt;768px&lt;/strong&gt;&nbsp;wide
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="container-fluid"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="row"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-sm-3&nbsp;c2"&gt;1&nbsp;of&nbsp;4&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-sm-3&nbsp;c4"&gt;2&nbsp;of&nbsp;4&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-sm-3&nbsp;c1"&gt;3&nbsp;of&nbsp;4&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class="col-sm-3&nbsp;c3"&gt;4&nbsp;of&nbsp;4&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&lt;/body&gt;</span>
+</code>                        </p>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="container">
+            <h1>แบบฝึกหัด</h1>
+            <div class="panel-group">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">1. [/lab6/1] ให้สร้างเว็ปที่มีจำนวน 3 คอลัมน์ และเมื่อปรับความกว้างของจอภาพ ที่ต่ำกว่า 400px ให้ปรับหน้าเว็ปเหลือเพียง 1 คอลัมน์ ดังภาพตัวอย่าง </h4>
+                        <img width="90%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h1.PNG"><br>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">2. [/lab6/2] ให้สร้างเว็ปที่แสดงรูปภาพสัตว์เลี้ยงจำนวน 8 ภาพ จัดเป็น Grid แบบ 4x2 และเมื่อปรับความกว้างของจอภาพลดลง ให้ปรับหน้าเว็ปเหลือ 2 และ 1 คอลัมน์ ให้กับหนด breakpoint เอง ดังภาพตัวอย่าง</h4>
+                        <img width="45%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h2a.png">
+                        <img width="30%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h2b.png">
+                        <img width="20%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h2c.png">
+                        
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="panel-group">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">3. [/lab6/3] ให้สร้างเว็ปที่แสดงข้อความแบบเต็มความกว้างของจอภาพและมี column ของตัวอักษร 4 ชุดดังภาพตัวอย่าง</h4>
+                        <img width="90%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h3a.PNG"><br>
+                        <h4>เมื่อปรับขนาดของจอภาพลดลง ให้สามารถปรับจำนวนของ column ลงให้หลือเป็น 3 2 และ 1 ตามลำดับ ดังภาพตัวอย่าง<p></p>
+                        <img width="90%" src="./Fundamental Web Programming __ Lab 6, Responsive Web Design_files/lab7h3b.PNG"><br>
+                    </h4></div>
+                </div>
+            </div>           
+         
+            <!-- <div class="panel-group">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">4. [/lab6/4] ให้นักศึกษาออกเเบบเว็ปตามภาพ ให้รองรับการทำงานบน Mobile devices</h4>
+                        <img width="60%" src="exercises/7-4a.PNG">
+                        <h4><span style="text-decoration: underline;color:red;">ข้อกำหนด</span> เมื่อขนาดจอภาพมีความกว้างต่ำกว่า 620px ให้เรียง Elements ใหม่ให้เป็นเเนวตั้ง และเมนูด้านข้างจะเปลี่ยนเป็นเมนูด้านบนเเทน ดังภาพตัวอย่าง</h4>
+                        <img width="40%" src="exercises/7-4b.PNG">
+                        
+                    </div>
+                </div>
+            </div>             -->
+
+        </div>
+        <hr>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                    <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                    <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li> 
+                    <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap 3 Tutorial</a></li>
+                    <li><a target="_blank" href="https://getbootstrap.com/docs/4.0/layout/grid/">Bootstrap Grid system</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/js/js_htmldom.asp">JavaScript HTML DOM</a></li>
+                    <li><a target="_blank" href="https://www.javascripttutorial.net/javascript-dom/">JavaScript DOM</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/js/js_json_intro.asp">JSON - Introduction</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/html/html_responsive.asp">HTML Responsive Web Design</a></li>
+                        
+                </ol>
+                </div>
+            </div>    
+        </div>        
+            <hr>
+            <footer>
+                <div class="row">
+                    <div class="col-md-*">
+                        <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                    </div>
+                </div>
+            </footer>
+
+
+</div></div></div></body></html>

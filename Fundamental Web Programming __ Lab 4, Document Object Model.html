@@ -1,0 +1,272 @@
+
+<!-- saved from url=(0038)http://webdev.it.kmitl.ac.th/lab/lab4/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 4, Document Object Model_files/bootstrap.min.css">
+    <script src="./Fundamental Web Programming __ Lab 4, Document Object Model_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Fundamental Web Programming __ Lab 4, Document Object Model_files/pagestyles.css">
+    <style>
+        /* #imageDIV {
+            display: none;
+        }  */
+        /* * {
+            font-family: myFontPrompt;
+        } */
+
+        article {
+            padding-top: 20px;
+        }
+    </style>
+
+    <title>Fundamental Web Programming :: Lab 4, Document Object Model</title>
+    
+</head>
+
+<body>
+
+     <!-- Main jumbotron for a primary marketing message or call to action -->
+     <div class="jumbotron">
+          <div class="container">
+            <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+            <h2>เรื่อง : Document Object Model</h2>
+          </div>
+        </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+
+            <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. การแก้ไขเนื้อหาใน HTML</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                    <li>HTML</li>                   
+                    <p class="code"> <code><span style="color: #000000">
+&nbsp;&nbsp;&lt;h1&gt;Months&nbsp;in&nbsp;a&nbsp;Year&lt;/h1&gt;
+<br>&nbsp;&nbsp;&lt;p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;According&nbsp;to&nbsp;the&nbsp;Gregorian&nbsp;calendar&nbsp;of&nbsp;modern&nbsp;time,&nbsp;there&nbsp;are&nbsp;12&nbsp;months&nbsp;in&nbsp;a&nbsp;year.&nbsp;Each&nbsp;month&nbsp;has&nbsp;either&nbsp;30&nbsp;or&nbsp;31&nbsp;days,&nbsp;except&nbsp;for&nbsp;one&nbsp;month&nbsp;of&nbsp;February&nbsp;which&nbsp;has&nbsp;28&nbsp;or&nbsp;29&nbsp;days,&nbsp;depending&nbsp;on&nbsp;the&nbsp;year&nbsp;being&nbsp;a&nbsp;leap&nbsp;year.&nbsp;Observe&nbsp;the&nbsp;name&nbsp;given&nbsp;below&nbsp;which&nbsp;shows&nbsp;the&nbsp;list&nbsp;of&nbsp;all&nbsp;the&nbsp;12&nbsp;months&nbsp;in&nbsp;a&nbsp;year.&nbsp;&lt;a&nbsp;href="#"&nbsp;onclick="listOfMonths();"&gt;click&nbsp;here&lt;/a&gt;
+<br>&nbsp;&nbsp;&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&lt;p&nbsp;id="pmonths"&gt;&lt;/p&gt;
+<br>
+<br>&nbsp;&nbsp;&lt;h1&gt;How&nbsp;to&nbsp;Remember&nbsp;the&nbsp;Days&nbsp;of&nbsp;a&nbsp;Month?&lt;/h1&gt;
+<br>&nbsp;&nbsp;&lt;p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;number&nbsp;of&nbsp;days&nbsp;in&nbsp;a&nbsp;month&nbsp;need&nbsp;to&nbsp;be&nbsp;memorized.&nbsp;We&nbsp;should&nbsp;keep&nbsp;in&nbsp;mind&nbsp;that&nbsp;we&nbsp;have&nbsp;months&nbsp;with&nbsp;31&nbsp;days,&nbsp;months&nbsp;with&nbsp;30&nbsp;days,&nbsp;and&nbsp;a&nbsp;month&nbsp;which&nbsp;has&nbsp;28&nbsp;or&nbsp;29&nbsp;days.&nbsp;The&nbsp;following&nbsp;method&nbsp;helps&nbsp;us&nbsp;remember&nbsp;these&nbsp;months&nbsp;along&nbsp;with&nbsp;the&nbsp;number&nbsp;of&nbsp;days&nbsp;that&nbsp;they&nbsp;have.&nbsp;
+<br>&nbsp;&nbsp;&lt;/p&gt;
+<br></span>
+</code> </p>
+                    <li>JavaScript สำหรับแก้ไน HTML DOM Element</li>
+                    <p class="code"> <code><span style="color: #000000">
+&lt;script&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;months&nbsp;=&nbsp;["January",&nbsp;"February",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"March",&nbsp;"April",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"May",&nbsp;"June",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"July",&nbsp;"August",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"September",&nbsp;"October",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"November",&nbsp;"December"];
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;list&nbsp;of&nbsp;months
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&lt;/script&gt;</span>
+</code> </p>
+                       
+                </ol>
+                </div>
+
+                 <!---- section  1 --->
+                 <div class="panel-heading">
+                    <h4 class="panel-title">2. การเพิ่มและลบ Element Node ใน DOM Tree</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>HTML</li>
+                        <p class="code"> <code><span style="color: #000000">
+&lt;body&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Top&nbsp;Programming&nbsp;Languages&nbsp;2024&lt;/h1&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;According&nbsp;to&nbsp;a&nbsp;2024&nbsp;Stack&nbsp;Overflow&nbsp;Developer&nbsp;Survey,&nbsp;the&nbsp;most&nbsp;popular&nbsp;programming&nbsp;languages&nbsp;in&nbsp;2024&nbsp;are:&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;id="div1"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p1"&gt;JavaScript&lt;/p&gt;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p2"&gt;HTML/CSS&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p3"&gt;Python&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p4"&gt;SQL&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p5"&gt;TypeScript&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&nbsp;id="p6"&gt;Bash/Shell&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--&nbsp;add&nbsp;a&nbsp;new&nbsp;element&nbsp;here&nbsp;--&gt;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;id="div2"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&nbsp;id="h1md"&gt;Moo&nbsp;Deng,&nbsp;the&nbsp;irresistible&nbsp;star&lt;/h1&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Moo&nbsp;Deng&nbsp;is&nbsp;a&nbsp;pygmy&nbsp;hippopotamus&nbsp;living&nbsp;in&nbsp;Khao&nbsp;Kheow&nbsp;Open&nbsp;Zoo&nbsp;in&nbsp;Si&nbsp;Racha,&nbsp;Chonburi,&nbsp;Thailand.&nbsp;She&nbsp;became&nbsp;a&nbsp;popular&nbsp;internet&nbsp;meme&nbsp;at&nbsp;two&nbsp;months&nbsp;of&nbsp;age&nbsp;after&nbsp;images&nbsp;of&nbsp;her&nbsp;went&nbsp;viral&nbsp;online&nbsp;in&nbsp;September&nbsp;2024.&nbsp;&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&nbsp;type="button"&nbsp;onclick="addNode();"&gt;Add&nbsp;Node&lt;/button&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&nbsp;type="button"&nbsp;onclick="deleteNode();"&gt;Delete&nbsp;Node&lt;/button&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&nbsp;type="button"&nbsp;onclick="addNewImage();"&gt;Add&nbsp;Image&lt;/button&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&nbsp;type="button"&nbsp;onclick="changeStyles();"&gt;Change&nbsp;Styles&lt;/button&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&lt;/body&gt;
+<br></span>
+</code> </p>                   
+                        <li>JavaScript สำหรับการเพิ่ม Node ใน DOM Tree</li>
+                        <p class="code"> <code><span style="color: #000000">
+&lt;script&gt;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;addNode()&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;1.&nbsp;&lt;p&gt;Java&lt;/p&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;pt4&nbsp;=&nbsp;document.createElement("p");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;2.&nbsp;create&nbsp;text&nbsp;node&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;txt&nbsp;=&nbsp;document.createTextNode("Java");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;3.&nbsp;append&nbsp;text&nbsp;node&nbsp;to&nbsp;a&nbsp;parent&nbsp;node
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;4.&nbsp;select&nbsp;a&nbsp;parent&nbsp;node&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;parent1&nbsp;=&nbsp;document.getElementById("div1");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;5.&nbsp;append&nbsp;element&nbsp;node&nbsp;to&nbsp;a&nbsp;parent&nbsp;node
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;&nbsp;uncomment&nbsp;in&nbsp;step&nbsp;2&nbsp;**/
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;let&nbsp;childP1&nbsp;=&nbsp;document.getElementById("p1");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;parent1.insertBefore(pt4,&nbsp;childP1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;deleteNode()&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;parent2&nbsp;=&nbsp;document.getElementById("div1");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;delPtag&nbsp;=&nbsp;document.getElementById("p1");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parent2.removeChild(delPtag);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;addNewImage()&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&lt;img&nbsp;src="http://10.0.15.21/lab/lab3/images/md2.png"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;imgtag&nbsp;=&nbsp;document.createElement("img");
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;imgtag.setAttribute('src',&nbsp;'http://10.0.15.21/lab/lab3/images/md2.png');
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;add&nbsp;IMG&nbsp;to&nbsp;parent&nbsp;node&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;changeStyles()&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;p&nbsp;=&nbsp;document.getElementById("pid");
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p.style.color&nbsp;=&nbsp;"blue";
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p.style.fontFamily&nbsp;=&nbsp;"Comic&nbsp;Sans&nbsp;MS";
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&lt;/script&gt;</span>
+</code> </p>                       
+                   
+                        <li>เตรียม CSS</li>                        
+                        <p class="code"> <code><span style="color: #000000">
+
+<br>&lt;style&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;body&nbsp;{&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-Size&nbsp;:&nbsp;24px;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border-radius:&nbsp;25px;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border&nbsp;:&nbsp;10px&nbsp;solid&nbsp;red;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&lt;/style&gt;&nbsp;&nbsp;&nbsp;&nbsp;
+<br></span>
+</code> </p>
+
+                       
+                    </ol>
+                </div>                
+                <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. การเพิ่ม row และ column ใน Table</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a"> 
+                        <li>สร้าง Table ด้วย HTML</li>                        
+                        <p class="code"> <code><span style="color: #000000">
+&lt;table&nbsp;id="table1"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;thead&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&nbsp;class="col1"&gt;ID&lt;/th&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Activities&lt;/th&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/tr&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/thead&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tbody&nbsp;id="tbody"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/tbody&gt;
+<br>&lt;/table&gt;</span>
+</code> </p>
+                        <li>JavaScript เพื่อเพิ่ม row และ column ใน Table</li>
+                        <p class="code"> <code><span style="color: #000000">
+&lt;script&gt;
+<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;acts&nbsp;=&nbsp;["Wakes&nbsp;up&nbsp;for&nbsp;a&nbsp;bath&nbsp;and&nbsp;waits&nbsp;for&nbsp;Mom&nbsp;to&nbsp;eat&nbsp;breakfast.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Walks&nbsp;around,&nbsp;showing&nbsp;off&nbsp;before&nbsp;heading&nbsp;to&nbsp;the&nbsp;water&nbsp;for&nbsp;a&nbsp;nap.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Takes&nbsp;a&nbsp;nap&nbsp;in&nbsp;the&nbsp;water.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Might&nbsp;get&nbsp;up&nbsp;for&nbsp;a&nbsp;stroll&nbsp;or&nbsp;a&nbsp;nap&nbsp;on&nbsp;land.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Naps&nbsp;on&nbsp;land.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Naps&nbsp;in&nbsp;the&nbsp;water&nbsp;again.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Mom&nbsp;gets&nbsp;out&nbsp;of&nbsp;the&nbsp;water&nbsp;for&nbsp;dinner&nbsp;while&nbsp;Moo&nbsp;Deng&nbsp;naps.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Mom&nbsp;eats&nbsp;grass&nbsp;while&nbsp;Moo&nbsp;Deng&nbsp;waits,&nbsp;occasionally&nbsp;running&nbsp;a&nbsp;bit,&nbsp;followed&nbsp;by&nbsp;a&nbsp;long&nbsp;nap&nbsp;until&nbsp;evening.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Plays&nbsp;with&nbsp;Mom&nbsp;in&nbsp;the&nbsp;water.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Drinks&nbsp;milk&nbsp;and&nbsp;playfully&nbsp;disturbs&nbsp;Mom.",
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Sleeps&nbsp;soundly&nbsp;for&nbsp;hours."];
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&lt;/script&gt;</span>
+</code> </p>
+                        <li>ทดสอบการทำงาน</li>
+                    </ol>
+                </div>
+
+            </div>
+         <h1>แบบฝึกหัด</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li>[/lab4/1] ให้สร้างส่วนรับค่าจากผู้ใช้ จำนวน 2 ค่า และเมื่อผู้ใช้ป้อนค่าทั้งสองแล้ว ให้นำค่าทั้งสองนั้นมารวมกัน แล้วแสดงผลลัพธ์ และสามารถแสดงลำดับของของการคำนวณที่ผ่านมาไว้ด้านล่างของผลลัพธ์ ด้วยวิธีการสร้าง element node เพิ่มด้วย DOM ดังภาพตัวอย่าง</li> 
+                    <img style="Max-Width:250px" src="./Fundamental Web Programming __ Lab 4, Document Object Model_files/4-2-1.PNG">               
+                    <li>[/lab4/2] ให้เขียนโปรแกรมที่สามารถเปลี่ยนภาษาการแสดงผลของฟอร์ม ระหว่างภาษาไทยและภาษาอังกฤษ เมื่อผู้ใช้กดปุ่มเปลี่ยนภาษา ด้วยวิธีการสร้าง element node ตามหลักการ DOM ด้วย JavaScript ดังภาพตัวอย่าง</li>  
+                    <img style="Max-Width:750px" src="./Fundamental Web Programming __ Lab 4, Document Object Model_files/ex2-change-lang.png">      
+                    <!-- <li>[/lab4/3] ให้เขียนโปรแกรมเพื่อกรอกข้อมูลผู้ลงทะเบียนเข้าร่วมงาน (ดังภาพตัวอย่าง) เมื่อผู้สมัครกรอกข้อมูลแล้วกดปุ่ม ลงทะเบียน ให้นำข้อมูลที่กรอกไว้ใส่เพิ่มในตารางด้านล่าง</li>
+                    <img style="Max-Width:750px" src="4-3-1.PNG">     -->                 
+                    <li>[/lab4/3] ให้สร้างเว็บตารางรายรับ-รายจ่าย โดยประกอบไปด้วยยอดเงินคงเหลือ มีฟอร์มสำหรับกรอกข้อมูล ชื่อรายการ, จำนวนเงิน, ประเภท(รายรับหรือรายจ่าย) ที่สามารถเลือกได้ วันที่ทำรายการ และปุ่มเพิ่มรายการ เมื่อเพิ่มข้อมูลใหม่ เว็บจะแสดงข้อมูลที่เพิ่มล่าสุดในตาราง ตามประเภทในด้านรายรับหรือรายจ่าย และอัพเดตยอดคงเหลือทั้งหมด ตามข้อมูลดังภาพประกอบ </li>
+                    <img style="Width:98%" src="./Fundamental Web Programming __ Lab 4, Document Object Model_files/lab4-income-expense.png">
+                                                   
+                    </ol>
+                </div>
+            </div>    
+        </div>
+
+       
+        <!-- <h1>การบ้าน</h1> 
+        <p style="color:red;">ส่งภายในวันพุธที่ 16 สิงหาคม 2566</p>
+         -->
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">   
+                <div class="panel-heading">
+                    <ol type="1">
+                    <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                    <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                    <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li> 
+                    <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                    <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap 3 Tutorial</a></li>
+                </ol>
+                </div>
+            </div>    
+        </div>
+        
+            <hr>
+            <footer>
+                <div class="row">
+                    <div class="col-md-*">
+                        <p>Copyright © 2024 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                    </div>
+                </div>
+            </footer>
+
+
+
+</div></div></body></html>

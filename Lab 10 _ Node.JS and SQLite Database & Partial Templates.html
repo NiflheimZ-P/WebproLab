@@ -1,0 +1,329 @@
+
+<!-- saved from url=(0039)http://webdev.it.kmitl.ac.th/lab/lab10/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/bootstrap.min.css">
+    <script src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/pagestyles.css">
+    <style>
+        article {
+            padding-top: 20px;
+        }
+    </style>
+    <title>Lab 10 : Node.JS and SQLite Database &amp; Partial Templates</title>
+
+</head>
+
+<body>
+    <div class="jumbotron text-center">
+        <h1>เอกสารประกอบปฏิบัติการ วิชา Fundamental Web Programming</h1>
+        <h2>เรื่อง : Node.JS &amp; SQLite Database  &amp; Partial Templates</h2>
+    </div>
+
+    <div class="container">
+        <h1>การฝึกปฎิบัติ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+
+                <div class="panel-heading">
+                    <h4 class="panel-title">1. การใช้งานเครื่องมือเสริม และการตั้งค่า SQLite กับ Node.JS สำหรับห้องปฏิบัติการ</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">                    
+                        <li>ให้ดาวน์โหลด <a href="http://webdev.it.kmitl.ac.th/lab/lab10/files/DB.Browser.for.SQLite-v3.13.1-win64.zip">DB Browser for SQLite</a> หรือ <a href="http://webdev.it.kmitl.ac.th/lab/lab10/files/SQLiteStudio-3.4.4-windows-x64-installer.exe">SQLite Studio</a></li>
+                        <!-- <li>การ Settings ค่าต่างๆสำหรับ PHP Server path ตามที่ติดตั้ง PHP ไว้</li> -->
+                         <div style="padding: 30px;">
+                        <img style="Max-Width:41%" src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/db-browser.png">
+                        <img style="Max-Width:40%" src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/sqlite-studio.png">
+                        </div>
+                        <p>ดาวน์โหลดไฟล์ SQL สำหรับสร้าง table และ เพิ่มข้อมูลได้ที่นี่ <a href="http://webdev.it.kmitl.ac.th/lab/lab10/files/employees.sql">employees.sql</a></p>
+                        <li>การติดตั้ง package สำหรับ SQLite ร่วมกับ Node.js</li>
+                        <p class="cmd">
+                            <code><span style="color: #000000">
+npm&nbsp;init&nbsp;-y
+<br>npm&nbsp;install&nbsp;sqlite3
+<br>npm&nbsp;install&nbsp;express&nbsp;ejs</span>
+</code>                        </p>
+                    </ol>
+                </div>
+
+                <!---- section  1 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">2. สร้างฐานข้อมูล SQLite ด้วย SQL พื้นฐาน SELECT, INSERT INTO, DELETE, UPDATE ด้วยการเขียนโปรแกรม Node.JS เบื้องต้น</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>สร้างไฟล์ index.js สำหรับการเชื่อมต่อกับฐานข้อมูล SQLite</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+const&nbsp;express&nbsp;=&nbsp;require("express");
+<br>const&nbsp;path&nbsp;=&nbsp;require("path");
+<br>const&nbsp;port&nbsp;=&nbsp;3000;
+<br>const&nbsp;sqlite3&nbsp;=&nbsp;require('sqlite3').verbose();
+<br>
+<br>//&nbsp;Creating&nbsp;the&nbsp;Express&nbsp;server
+<br>const&nbsp;app&nbsp;=&nbsp;express();
+<br>
+<br>//&nbsp;Connect&nbsp;to&nbsp;SQLite&nbsp;database
+<br>let&nbsp;db&nbsp;=&nbsp;new&nbsp;sqlite3.Database('your-db-filename.db',&nbsp;(err)&nbsp;=&gt;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error(err.message);
+<br>&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;console.log('Connected&nbsp;to&nbsp;the&nbsp;SQlite&nbsp;database.');
+<br>});
+<br>
+<br>
+<br>//&nbsp;static&nbsp;resourse&nbsp;&amp;&nbsp;templating&nbsp;engine
+<br>app.use(express.static('public'));
+<br>//&nbsp;Set&nbsp;EJS&nbsp;as&nbsp;templating&nbsp;engine
+<br>app.set('view&nbsp;engine',&nbsp;'ejs');
+<br>
+<br>
+<br>//&nbsp;routing&nbsp;path
+<br>
+<br>
+<br>
+<br>//&nbsp;Starting&nbsp;the&nbsp;server
+<br>app.listen(port,&nbsp;()&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;console.log("Server&nbsp;started.");
+<br>&nbsp;});
+<br></span>
+</code>                        </p>
+
+                        <li>สร้าง path เพื่อแสดงข้อมูล</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get('/create',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;create&nbsp;table&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;sql&nbsp;=`&nbsp;SQL&nbsp;command&nbsp;`;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;insert&nbsp;data&nbsp;into&nbsp;table&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>})</span>
+</code>                        </p>
+                        <li>การสร้าง Table ในฐานข้อมูล SQLite ด้วย SQL </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+const&nbsp;sql&nbsp;&nbsp;=&nbsp;`&nbsp;CREATE&nbsp;TABLE&nbsp;employees&nbsp;(
+<br>&nbsp;&nbsp;&nbsp;&nbsp;EmployeeId&nbsp;INTEGER&nbsp;PRIMARY&nbsp;KEY&nbsp;AUTOINCREMENT&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;LastName&nbsp;NVARCHAR(20)&nbsp;&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;FirstName&nbsp;NVARCHAR(20)&nbsp;&nbsp;NOT&nbsp;NULL,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Title&nbsp;NVARCHAR(30),
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Phone&nbsp;NVARCHAR(24),
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Email&nbsp;NVARCHAR(60)&nbsp;);&nbsp;`;&nbsp;
+<br>
+<br>db.run(sql,&nbsp;(err)&nbsp;=&gt;&nbsp;{&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error('Error&nbsp;creating&nbsp;table:',&nbsp;err.message);&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log('Table&nbsp;created&nbsp;successful');&nbsp;
+<br>});
+<br></span>
+</code>                        </p>
+
+                        <li>การเพิ่มข้อมูลเข้าไปใน Table ด้วย INSERT INTO</li>
+                        <p class="code">      
+                            <code><span style="color: #000000">
+&nbsp;&nbsp;let&nbsp;sql&nbsp;=&nbsp;`INSERT&nbsp;INTO&nbsp;....&nbsp;`;
+<br>&nbsp;&nbsp;//&nbsp;insert&nbsp;one&nbsp;row&nbsp;into&nbsp;the&nbsp;langs&nbsp;table
+<br>&nbsp;&nbsp;db.run(sql,&nbsp;function(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.log(err.message);
+<br>&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;//&nbsp;get&nbsp;the&nbsp;last&nbsp;insert&nbsp;id
+<br>&nbsp;&nbsp;&nbsp;console.log(`A&nbsp;row&nbsp;has&nbsp;been&nbsp;inserted`);
+<br>&nbsp;});</span>
+</code>                     
+                        </p>                    
+
+                        <li>สร้างไฟล์ show.ejs ไว้ใน views</li>
+                        
+                        <p class="code">
+                            <code><span style="color: #000000">
+//views/show.ejs
+<br>
+<br>&lt;body&gt;
+<br>&lt;!--&nbsp;สร้างตารางสำหรับแสดงข้อมูล&nbsp;--&gt;
+<br>
+<br>&lt;%&nbsp;data.forEach((item)=&gt;{&nbsp;%&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;%=item.id%&gt;&nbsp;&lt;%=item.name%&gt;
+<br>
+<br>&lt;%&nbsp;});&nbsp;%&gt;&nbsp;&nbsp;&nbsp;
+<br>
+<br>&lt;/body&gt;</span>
+</code>                        </p>
+                        การใช้ include เพื่อใช้งาน partial templates
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;%-&nbsp;include("ejs-filename")&nbsp;%&gt;</span>
+</code>                        </p>
+                        ให้สร้างเมนูเพื่อใช้งาน และเพิ่มภาพ <a href="http://webdev.it.kmitl.ac.th/lab/lab10/images/Moo-Deng-hippo.jpg">Moo-Deng-hippo.jpg</a> ใน web page
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;div&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;a&nbsp;href=""&gt;Home&lt;/a&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;a&nbsp;href=""&gt;Show&lt;/a&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;a&nbsp;href=""&gt;Form&lt;/a&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;a&nbsp;href=""&gt;Delete&lt;/a&gt;
+<br>&lt;/div&gt;</span>
+</code>                        </p>
+                        <li>สร้าง path เพื่อแสดงข้อมูล จากการ SELECT ข้อมูลจาก Table</li>    
+                        
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get('/show',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;const&nbsp;query&nbsp;=&nbsp;'SELECT&nbsp;*&nbsp;FROM&nbsp;...&nbsp;';
+<br>&nbsp;&nbsp;db.all(query,&nbsp;(err,&nbsp;rows)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(rows);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.render('show',&nbsp;{&nbsp;data&nbsp;:&nbsp;rows&nbsp;});
+<br>&nbsp;&nbsp;});
+<br>});</span>
+</code>                        </p>
+
+                        <li>การลบข้อมูลใน Table ด้วย SQL DELETE </li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+//&nbsp;Deleting&nbsp;Data
+<br>let&nbsp;sql&nbsp;=&nbsp;``;
+<br>//&nbsp;delete&nbsp;a&nbsp;row&nbsp;based&nbsp;on&nbsp;id
+<br>db.run(sql,&nbsp;function(err)&nbsp;{
+<br>&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error(err.message);
+<br>&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;console.log(`Row(s)&nbsp;deleted.`);
+<br>});</span>
+</code>                        </p>            
+                     
+                    </ol>
+                </div>
+
+                <!---- section  3 --->
+                <div class="panel-heading">
+                    <h4 class="panel-title">3. การสร้างฟอร์มเพื่อรับข้อมูลและบันทึกลงฐานข้อมูล SQLite</h4>
+                </div>
+                <div class="panel-heading">
+                    <ol type="a">
+                        <li>สร้างไฟล์ form.html ไว้ใน public ดังนี้</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+&lt;!--&nbsp;public/form.html&nbsp;--&gt;
+<br>
+<br>&lt;form&nbsp;action="/formget"&nbsp;method="GET"&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;ID&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="id"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Firstname&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="fname"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Lastname&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="lname"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Title&nbsp;:&nbsp;&lt;input&nbsp;type="text"&nbsp;name="title"&gt;&nbsp;&lt;br&gt;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;....
+<br>&nbsp;&nbsp;&nbsp;&nbsp;....
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type="submit"&nbsp;value="Submit"&gt;
+<br>&lt;/form&gt;</span>
+</code>                        </p>
+
+                        <li>สร้าง path เพื่อเข้าถึงฟอร์ม ดังนี้</li>
+                        <p class="code">
+                            <code><span style="color: #000000">
+app.get('/form',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;res.sendFile(path.join(__dirname,&nbsp;"/public/form.html"));
+<br>});</span>
+</code>                        </p>
+                        <li>ทดสอบการทำงาน http://localhost:3000/form บน browser</li>
+                        
+                        <li>สร้าง path เมื่อ submit ข้อมูลในฟอร์ม ดังนี้</li>
+                        <p class="code">      
+                            <code><span style="color: #000000">
+//&nbsp;
+<br>app.get('/formget',&nbsp;function&nbsp;(req,&nbsp;res)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;formdata&nbsp;=&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id:&nbsp;req.query.id,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fname:&nbsp;req.query.fname,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...
+<br>&nbsp;&nbsp;&nbsp;&nbsp;};
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(formdata);&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;//
+<br>&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;sql&nbsp;=&nbsp;`INSERT&nbsp;INTO&nbsp;&nbsp;.....&nbsp;&nbsp;`;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(sql);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;db.run(sql,&nbsp;(err)&nbsp;=&gt;&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(err)&nbsp;{
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;console.error('Error&nbsp;inserting&nbsp;data:',&nbsp;err.message);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Data&nbsp;inserted&nbsp;successful');&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br>&nbsp;&nbsp;&nbsp;&nbsp;});
+<br>})</span>
+</code>                     
+                        </p>                                 
+                     
+                    </ol>
+                </div>
+
+            </div>
+            <br>
+            <div class="container">
+                <h1>แบบฝึกหัด</h1>
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">1. [/lab10/1] จากฐานข้อมูลที่กำหนด <a href="http://webdev.it.kmitl.ac.th/lab/lab10/files/userdata.db">userdata.db</a> ให้เขียนโปรแกรมด้วย Node.JS เพื่อแสดงข้อมูล users ทั้งหมด เมื่อผู้ใช้คลิกที่ Details ให้แสดงข้อมูลของ user ที่ผู้ใช้เลือก และให้ตกแต่งโดยใช้ Bootstrap และ Font </h4>
+                            <img style="Max-Width:70%" src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/lab11-hw1a.png">
+                            <img style="Max-Width:25%" src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/lab11-hw1b.png">
+                            
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="panel-group">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">2. [/lab10/2] จากฐานข้อมูลที่กำหนด <a href="http://webdev.it.kmitl.ac.th/lab/lab10/files/questions.db">questions.db</a> ให้เขียนโปรแกรมด้วย Node.JS และ SQLite ให้สามารถแสดงข้อสอบจากฐานข้อมูลทุกข้อ และให้ตกแต่งโดยใช้ Bootstrap และ Font กำหนดให้ questions(<u>QID</u>, Stem, Alt_A, Alt_B, Alt_C, Alt_D, Correct)</h4>
+                            <img style="Max-Width:45%" src="./Lab 10 _ Node.JS and SQLite Database &amp; Partial Templates_files/lab11-hw2.png"><br>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="height:1px;background-color: #5aa;">
+               
+            </div>
+        </div>
+        <p></p>
+
+        <h1>เอกสารประกอบ</h1>
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <ol type="1">
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_tables.asp">HTML Tables </a></li>
+                        <li><a target="_blank" href="https://fonts.google.com/">Google Fonts</a></li>
+                        <li><a target="_blank" href="https://www.otreva.com/blog/create-a-htmlcss-horizontal-bar-graph/">Create a HTML/CSS Horizontal Bar Graph</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/">HTML5 Tutorial </a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/default.asp">CSS Tutorial</a> </li>
+                        <li><a target="_blank" href="https://www.w3schools.com/css/css_font.asp">CSS Font</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/">JavaScript Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/bootstrap/">Bootstrap Tutorial</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_htmldom.asp">JavaScript HTML DOM</a></li>
+                        <li><a target="_blank" href="https://www.javascripttutorial.net/javascript-dom/">JavaScript DOM</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/js/js_json_intro.asp">JSON - Introduction</a></li>
+                        <li><a target="_blank" href="https://www.w3schools.com/html/html_responsive.asp">HTML Responsive Web Design</a></li>
+                        <li><a target="_blank" href="https://nodejs.org/api/sqlite.html">Node.js v22.8.0 documentation</a></li>
+                        <li><a target="_blank" href="https://www.sqlitetutorial.net/sqlite-nodejs/">SQLite Node.js</a></li>
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <footer>
+            <div class="row">
+                <div class="col-md-*">
+                    <p>Copyright © 2025 Manop Phankokkruad, School of Information Technology, King Mongkut's Institute of Technology Ladkrabang, Bangkok, Thailand.</p>
+                </div>
+            </div>
+        </footer>
+
+
+
+</div></body></html>
